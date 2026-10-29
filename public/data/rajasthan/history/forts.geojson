@@ -1,0 +1,273 @@
+{
+  "type": "FeatureCollection",
+  "name": "Rajasthan_Forts",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "fort-chittorgarh",
+      "properties": {
+        "id": "fort-chittorgarh",
+        "name": "Chittorgarh Fort",
+        "nameHindi": "चित्तौड़गढ़ दुर्ग (गढ़ों का सिरमौर)",
+        "type": "fort",
+        "builder": "Chitrangad Maurya",
+        "century": "7th Century",
+        "unescoWorldHeritage": true,
+        "district": "Chittorgarh",
+        "confidence": "verified",
+        "examFacts": [
+          "Largest fort in India (spread over 700 acres on the Mesa Plateau).",
+          "Famous for 3 historic Jauhars: 1303 (Rani Padmini / Alauddin Khilji), 1535 (Rani Karmavati / Bahadur Shah), 1568 (Phool Kanwar / Akbar).",
+          "Features the 9-storey Victory Tower (Vijay Stambh) built by Maharana Kumbha and 7-storey Kirti Stambh."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.645,
+          24.8879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-kumbhalgarh",
+      "properties": {
+        "id": "fort-kumbhalgarh",
+        "name": "Kumbhalgarh Fort",
+        "nameHindi": "कुम्भलगढ़ दुर्ग (अजेय दुर्ग)",
+        "type": "fort",
+        "builder": "Maharana Kumbha",
+        "century": "15th Century (Architect Mandan)",
+        "unescoWorldHeritage": true,
+        "district": "Rajsamand",
+        "confidence": "verified",
+        "examFacts": [
+          "Encircled by a 36-km massive perimeter rampart — the 2nd longest continuous wall in the world.",
+          "Birthplace of Maharana Pratap (Badal Mahal / Juna Kacheri in 1540).",
+          "Inner citadel Katargarh is called \"Eye of Mewar\" (मेवाड़ की आँख)."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.5872,
+          25.1478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-ranthambore",
+      "properties": {
+        "id": "fort-ranthambore",
+        "name": "Ranthambore Fort",
+        "nameHindi": "रणथंभौर दुर्ग (बख्तरबंद दुर्ग)",
+        "type": "fort",
+        "builder": "Sapaldaksha Chauhan rulers",
+        "century": "10th Century",
+        "unescoWorldHeritage": true,
+        "district": "Sawai Madhopur",
+        "confidence": "verified",
+        "examFacts": [
+          "Abul Fazl wrote: \"All other forts are bareheaded, while this fort is armor-clad (बख्तरबंद)\".",
+          "Seat of brave Hammir Dev Chauhan; site of Rajasthan's first Saka and Jal Jauhar (1301).",
+          "Houses the famous Trinetra Ganesh Ji Temple (त्रिनेत्र गणेश मंदिर)."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.5419,
+          26.0205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-mehrangarh",
+      "properties": {
+        "id": "fort-mehrangarh",
+        "name": "Mehrangarh Fort",
+        "nameHindi": "मेहरानगढ़ दुर्ग (मयूरध्वजगढ़)",
+        "type": "fort",
+        "builder": "Rao Jodha",
+        "century": "1459 AD",
+        "unescoWorldHeritage": false,
+        "district": "Jodhpur",
+        "confidence": "verified",
+        "examFacts": [
+          "Built on the perpendicular volcanic hill \"Chidiya Tunk\" (चिड़िया टूंक पहाड़ी).",
+          "Rudyard Kipling called it \"A palace that might have been built by Titans and colored by the morning sun\".",
+          "Houses Chamunda Mata Temple and famous cannons (Kilkila, Shambhuban, Gajni)."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.0189,
+          26.298
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-amber",
+      "properties": {
+        "id": "fort-amber",
+        "name": "Amer Fort",
+        "nameHindi": "आमेर दुर्ग",
+        "type": "fort",
+        "builder": "Raja Man Singh I",
+        "century": "1592 AD",
+        "unescoWorldHeritage": true,
+        "district": "Jaipur",
+        "confidence": "verified",
+        "examFacts": [
+          "Magnificent blend of Hindu and Mughal architecture overlooking Maota Lake.",
+          "Features Sheesh Mahal (Palace of Mirrors), Diwan-e-Aam, and Shila Mata Temple."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8513,
+          26.9855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-jaisalmer",
+      "properties": {
+        "id": "fort-jaisalmer",
+        "name": "Jaisalmer Fort",
+        "nameHindi": "सोनार किला / जैसलमेर दुर्ग",
+        "type": "fort",
+        "builder": "Rawal Jaisal",
+        "century": "1156 AD",
+        "unescoWorldHeritage": true,
+        "district": "Jaisalmer",
+        "confidence": "verified",
+        "examFacts": [
+          "Built of yellow sandstone on Trikuta Hill without using any mortar or cement.",
+          "Known as Sonar Qila (Golden Fort); living fort with 1/4th of city population residing inside.",
+          "Famous for 99 bastions (बुर्ज) and historic Jin Bhadra Suri Jain library."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.9125,
+          26.9124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-gagron",
+      "properties": {
+        "id": "fort-gagron",
+        "name": "Gagron Fort",
+        "nameHindi": "गागरोन दुर्ग (जल दुर्ग)",
+        "type": "fort",
+        "builder": "Bijaldeva / Doda Parmars",
+        "century": "12th Century",
+        "unescoWorldHeritage": true,
+        "district": "Jhalawar",
+        "confidence": "verified",
+        "examFacts": [
+          "Premier water fort (जल दुर्ग / औदक दुर्ग) of North India, surrounded on three sides by Ahu and Kali Sindh rivers.",
+          "Built on bare rock without any foundation trenches.",
+          "Famous for Achaldas Khichi's heroic resistance and Sufi saint Mitheshah Dargah."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.1848,
+          24.6278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-junagarh",
+      "properties": {
+        "id": "fort-junagarh",
+        "name": "Junagarh Fort",
+        "nameHindi": "जूनागढ़ दुर्ग (जमीन का जेवर)",
+        "type": "fort",
+        "builder": "Raja Rai Singh",
+        "century": "1589-1594 AD",
+        "unescoWorldHeritage": false,
+        "district": "Bikaner",
+        "confidence": "verified",
+        "examFacts": [
+          "Built on flat ground and renowned as \"Jewel of the Earth\" (ज़मीन का ज़ेवर).",
+          "Famous adage: \"Walls have ears, but Junagarh walls speak\" (दीवारों के भी कान होते हैं, पर जूनागढ़ की दीवारें बोलती हैं).",
+          "Features Anup Mahal, Badal Mahal, and statues of Jaimal & Patta on elephants at Suraj Pol."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3188,
+          28.0219
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-taragarh",
+      "properties": {
+        "id": "fort-taragarh",
+        "name": "Taragarh Fort",
+        "nameHindi": "तारागढ़ दुर्ग अजमेर (अजयमेरु / गढ़बीठली)",
+        "type": "fort",
+        "builder": "Ajayraj Chauhan",
+        "century": "1113 AD",
+        "unescoWorldHeritage": false,
+        "district": "Ajmer",
+        "confidence": "verified",
+        "examFacts": [
+          "Built on Bitli hill; Bishop Heber called it the \"Gibraltar of Rajasthan\".",
+          "Renamed Taragarh by Prince Prithviraj Sisodia (Udna Rajkumar) after his wife Tara."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.6229,
+          26.4436
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fort-lohagarh",
+      "properties": {
+        "id": "fort-lohagarh",
+        "name": "Lohagarh Fort",
+        "nameHindi": "लोहागढ़ दुर्ग (अजेय मिट्टी दुर्ग)",
+        "type": "fort",
+        "builder": "Maharaja Suraj Mal",
+        "century": "1733 AD",
+        "unescoWorldHeritage": false,
+        "district": "Bharatpur",
+        "confidence": "verified",
+        "examFacts": [
+          "Famous mud fort protected by a deep moat (Sujanganga canal filled with Moti Jheel water).",
+          "British General Lord Lake failed to conquer it even after 5 continuous sieges in 1805."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4988,
+          27.2185
+        ]
+      }
+    }
+  ]
+}

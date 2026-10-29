@@ -1,0 +1,446 @@
+{
+  "type": "FeatureCollection",
+  "name": "Rajasthan_Rivers",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "river-chambal",
+      "properties": {
+        "id": "river-chambal",
+        "name": "Chambal River",
+        "nameHindi": "चम्बल नदी (चर्मण्वती)",
+        "type": "river",
+        "system": "bengal",
+        "origin": "Janapav Hills, Vindhya Range (Mhow, MP)",
+        "confluence": "Yamuna River (Muradganj, Etawah, UP)",
+        "totalLengthKm": 1024,
+        "rajasthanLengthKm": 135,
+        "borderLengthKm": 241,
+        "districtsCrossed": [
+          "Chittorgarh",
+          "Kota",
+          "Bundi",
+          "Sawai Madhopur",
+          "Karauli",
+          "Dholpur"
+        ],
+        "dams": [
+          "Gandhi Sagar",
+          "Rana Pratap Sagar",
+          "Jawahar Sagar",
+          "Kota Barrage"
+        ],
+        "confidence": "verified",
+        "examFacts": [
+          "Only perennial (नित्यवाही) river of Rajasthan with maximum water volume capacity.",
+          "Enters Rajasthan at Chaurasigarh (Chittorgarh) forming the famous Chulia Waterfall (18m).",
+          "Has 4 major multi-purpose dams within a span of 100 km.",
+          "Notorious for world-famous Chambal Ravines (बीहड़/उत्खात भूमि) and home to Gharial Sanctuary."
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.6,
+            24.3
+          ],
+          [
+            75.58,
+            24.7
+          ],
+          [
+            75.83,
+            25.18
+          ],
+          [
+            76.05,
+            25.42
+          ],
+          [
+            76.55,
+            25.85
+          ],
+          [
+            76.85,
+            26.05
+          ],
+          [
+            77.3,
+            26.5
+          ],
+          [
+            77.9,
+            26.85
+          ],
+          [
+            78.5,
+            26.9
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-banas",
+      "properties": {
+        "id": "river-banas",
+        "name": "Banas River",
+        "nameHindi": "बनास नदी (वन की आशा / वशिष्ठी)",
+        "type": "river",
+        "system": "bengal",
+        "origin": "Khamnor Hills, Rajsamand",
+        "confluence": "Chambal River at Rameshwar Ghat (Sawai Madhopur)",
+        "totalLengthKm": 512,
+        "rajasthanLengthKm": 512,
+        "districtsCrossed": [
+          "Rajsamand",
+          "Chittorgarh",
+          "Bhilwara",
+          "Tonk",
+          "Sawai Madhopur"
+        ],
+        "dams": [
+          "Bisalpur Dam",
+          "Isarda Dam",
+          "Nand Samand"
+        ],
+        "confidence": "verified",
+        "examFacts": [
+          "Longest river flowing entirely within the territorial boundaries of Rajasthan (पूर्णतः राजस्थान में बहने वाली सबसे लम्बी नदी).",
+          "Lifeline of Jaipur, Ajmer, and Tonk through the Bisalpur Drinking Water Project.",
+          "Forms famous Triveni Sangam at Bigod (Bhilwara) with Berach and Menal rivers."
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.71,
+            24.98
+          ],
+          [
+            74.15,
+            25.08
+          ],
+          [
+            74.65,
+            25.15
+          ],
+          [
+            75.02,
+            25.35
+          ],
+          [
+            75.45,
+            25.8
+          ],
+          [
+            75.8,
+            26.15
+          ],
+          [
+            76.5,
+            26.05
+          ],
+          [
+            76.85,
+            26.05
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-luni",
+      "properties": {
+        "id": "river-luni",
+        "name": "Luni River",
+        "nameHindi": "लूणी नदी (लवणवती / आधी मीठी आधी खारी)",
+        "type": "river",
+        "system": "arabian",
+        "origin": "Nag Pahar, Ajmer",
+        "confluence": "Rann of Kutch, Gujarat (Arabian Sea basin)",
+        "totalLengthKm": 495,
+        "rajasthanLengthKm": 330,
+        "districtsCrossed": [
+          "Ajmer",
+          "Nagaur",
+          "Pali",
+          "Jodhpur",
+          "Balotra",
+          "Barmer",
+          "Jalore"
+        ],
+        "dams": [
+          "Jaswant Sagar (Pichiyak Dam)"
+        ],
+        "confidence": "verified",
+        "examFacts": [
+          "Primary river of Western Rajasthan and the Thar Desert drainage.",
+          "Water remains fresh and potable up to Balotra, then turns intensely saline due to high desert salt pans.",
+          "Originated as Sagarmati from Nag Pahar and merges with Saraswati from Pushkar at Govindgarh to be named Luni."
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.6,
+            26.45
+          ],
+          [
+            74.35,
+            26.35
+          ],
+          [
+            73.8,
+            26.15
+          ],
+          [
+            73.3,
+            26.05
+          ],
+          [
+            72.85,
+            25.95
+          ],
+          [
+            72.25,
+            25.85
+          ],
+          [
+            71.7,
+            25.55
+          ],
+          [
+            71.3,
+            24.85
+          ],
+          [
+            71.1,
+            24.4
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-mahi",
+      "properties": {
+        "id": "river-mahi",
+        "name": "Mahi River",
+        "nameHindi": "माही नदी (वागड़ की गंगा / कांठल की गंगा)",
+        "type": "river",
+        "system": "arabian",
+        "origin": "Amjhera, Mehad Lake (Dhar, MP)",
+        "confluence": "Gulf of Khambhat (Gujarat)",
+        "totalLengthKm": 580,
+        "rajasthanLengthKm": 171,
+        "districtsCrossed": [
+          "Banswara",
+          "Pratapgarh",
+          "Dungarpur"
+        ],
+        "dams": [
+          "Mahi Bajaj Sagar Dam",
+          "Kagdi Pickup",
+          "Kadana Dam (Gujarat)"
+        ],
+        "confidence": "verified",
+        "examFacts": [
+          "Only river in India that crosses the Tropic of Cancer (कर्क रेखा - 23.5°N) twice in an inverted U-shape (उल्टे U आकार में).",
+          "Forms tribal sacred confluence \"Beneshwar Dham\" (Som, Mahi, Jakham triveni sangam) known as the Kumbh of Tribals.",
+          "Region between Banswara and Pratapgarh is known as \"Chappan ka Maidan\" (56 villages/streams plain)."
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8,
+            23.2
+          ],
+          [
+            74.55,
+            23.4
+          ],
+          [
+            74.35,
+            23.65
+          ],
+          [
+            74.18,
+            23.95
+          ],
+          [
+            73.95,
+            23.85
+          ],
+          [
+            73.65,
+            23.6
+          ],
+          [
+            73.3,
+            23.1
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-sabarmati",
+      "properties": {
+        "id": "river-sabarmati",
+        "name": "Sabarmati River",
+        "nameHindi": "साबरमती नदी",
+        "type": "river",
+        "system": "arabian",
+        "origin": "Padarna Hills, Jhadol Tehsil (Udaipur)",
+        "confluence": "Gulf of Khambhat (Arabian Sea)",
+        "totalLengthKm": 416,
+        "rajasthanLengthKm": 45,
+        "districtsCrossed": [
+          "Udaipur"
+        ],
+        "confidence": "verified",
+        "examFacts": [
+          "Originates in Udaipur Aravalis, though mostly flows and gains prominence in Gujarat.",
+          "Ahmedabad and Gandhinagar are located along its banks."
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.55,
+            24.55
+          ],
+          [
+            73.4,
+            24.3
+          ],
+          [
+            73.2,
+            23.9
+          ],
+          [
+            72.6,
+            23
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-ghaggar",
+      "properties": {
+        "id": "river-ghaggar",
+        "name": "Ghaggar River",
+        "nameHindi": "घग्घर नदी (नट नदी / मृत नदी / सरस्वती)",
+        "type": "river",
+        "system": "inland",
+        "origin": "Shivalik Hills, Kalka (Himachal Pradesh)",
+        "confluence": "Inland Drainage / Fort Abbas (Pakistan) during extreme floods",
+        "totalLengthKm": 465,
+        "rajasthanLengthKm": 100,
+        "districtsCrossed": [
+          "Hanumangarh",
+          "Sri Ganganagar"
+        ],
+        "dams": [
+          "Ottu Reservoir"
+        ],
+        "confidence": "verified",
+        "examFacts": [
+          "Flows along the ancient paleo-channel of the Vedic Saraswati River.",
+          "Its river bed is locally called \"Nali\" (नाली) in Rajasthan and is famous for rich Basmati rice cultivation.",
+          "Historic Indus Valley sites of Kalibangan and Pilibanga are situated along its banks."
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.85,
+            29.6
+          ],
+          [
+            74.3,
+            29.58
+          ],
+          [
+            73.85,
+            29.35
+          ],
+          [
+            73.25,
+            29.18
+          ],
+          [
+            72.75,
+            29.05
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-banganga",
+      "properties": {
+        "id": "river-banganga",
+        "name": "Banganga River",
+        "nameHindi": "बाणगंगा नदी (अर्जुन की गंगा / ताला नदी)",
+        "type": "river",
+        "system": "inland",
+        "origin": "Bairath (Viratnagar) Hills, Jaipur/Kotputli",
+        "confluence": "Formerly Yamuna at Fatehabad; currently inland drainage near Bharatpur",
+        "totalLengthKm": 380,
+        "districtsCrossed": [
+          "Kotputli-Behror",
+          "Jaipur",
+          "Dausa",
+          "Bharatpur"
+        ],
+        "dams": [
+          "Ramgarh Dam (Jamwa Ramgarh)"
+        ],
+        "confidence": "verified",
+        "examFacts": [
+          "Legend holds that Arjuna pierced the earth with an arrow (बाण) to quench Bhishma Pitamah's thirst.",
+          "Jamwa Ramgarh Dam on this river once supplied drinking water to Jaipur city."
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.15,
+            27.42
+          ],
+          [
+            75.95,
+            27.05
+          ],
+          [
+            76.55,
+            26.9
+          ],
+          [
+            77.05,
+            26.95
+          ],
+          [
+            77.5,
+            27.15
+          ],
+          [
+            77.75,
+            27.1
+          ]
+        ]
+      }
+    }
+  ]
+}

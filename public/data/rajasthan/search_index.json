@@ -1,0 +1,3011 @@
+[
+  {
+    "type": "district",
+    "name": "Sri Ganganagar",
+    "nameHindi": "श्रीगंगानगर",
+    "division": "Bikaner",
+    "slug": "sri-ganganagar",
+    "center": [
+      73.375637,
+      29.190035
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Hanumangarh",
+    "nameHindi": "हनुमानगढ़",
+    "division": "Bikaner",
+    "slug": "hanumangarh",
+    "center": [
+      74.561463,
+      29.265979
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Jaipur",
+    "nameHindi": "जयपुर",
+    "division": "Jaipur",
+    "slug": "jaipur",
+    "center": [
+      75.667741,
+      26.89805
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Jaisalmer",
+    "nameHindi": "जैसलमेर",
+    "division": "Jodhpur",
+    "slug": "jaisalmer",
+    "center": [
+      70.901037,
+      27.075202
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Jalore",
+    "nameHindi": "जालौर",
+    "division": "Pali",
+    "slug": "jalore",
+    "center": [
+      72.211683,
+      25.099518
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Jhalawar",
+    "nameHindi": "झालावाड़",
+    "division": "Kota",
+    "slug": "jhalawar",
+    "center": [
+      76.193444,
+      24.335986
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Jhunjhunu",
+    "nameHindi": "झुंझुनूं",
+    "division": "Jaipur",
+    "slug": "jhunjhunu",
+    "center": [
+      75.507003,
+      28.144582
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Jodhpur",
+    "nameHindi": "जोधपुर",
+    "division": "Jodhpur",
+    "slug": "jodhpur",
+    "center": [
+      73.007069,
+      26.449661
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Karauli",
+    "nameHindi": "करौली",
+    "division": "Bharatpur",
+    "slug": "karauli",
+    "center": [
+      77.018767,
+      26.446021
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Kota",
+    "nameHindi": "कोटा",
+    "division": "Kota",
+    "slug": "kota",
+    "center": [
+      76.106085,
+      25.109266
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Nagaur",
+    "nameHindi": "नागौर",
+    "division": "Ajmer",
+    "slug": "nagaur",
+    "center": [
+      73.87195,
+      26.989557
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Pali",
+    "nameHindi": "पाली",
+    "division": "Pali",
+    "slug": "pali",
+    "center": [
+      73.384752,
+      25.583805
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Rajsamand",
+    "nameHindi": "राजसमंद",
+    "division": "Udaipur",
+    "slug": "rajsamand",
+    "center": [
+      73.891709,
+      25.227968
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Sawai Madhopur",
+    "nameHindi": "सवाई माधोपुर",
+    "division": "Bharatpur",
+    "slug": "sawai-madhopur",
+    "center": [
+      76.519621,
+      26.32351
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Sikar",
+    "nameHindi": "सीकर",
+    "division": "Jaipur",
+    "slug": "sikar",
+    "center": [
+      75.347072,
+      27.67101
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Sirohi",
+    "nameHindi": "सिरोही",
+    "division": "Pali",
+    "slug": "sirohi",
+    "center": [
+      72.776096,
+      24.761666
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Tonk",
+    "nameHindi": "टोंक",
+    "division": "Ajmer",
+    "slug": "tonk",
+    "center": [
+      75.698306,
+      26.158889
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Udaipur",
+    "nameHindi": "उदयपुर",
+    "division": "Udaipur",
+    "slug": "udaipur",
+    "center": [
+      73.598113,
+      24.478976
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Pratapgarh",
+    "nameHindi": "प्रतापगढ़",
+    "division": "Banswara",
+    "slug": "pratapgarh",
+    "center": [
+      74.650304,
+      24.029242
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Deeg",
+    "nameHindi": "डीग",
+    "division": "Bharatpur",
+    "slug": "deeg",
+    "center": [
+      77.219367,
+      27.512723
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Didwana-Kuchaman",
+    "nameHindi": "डीडवाना-कुचामन",
+    "division": "Ajmer",
+    "slug": "didwana-kuchaman",
+    "center": [
+      74.665743,
+      27.189372
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Khairthal-Tijara",
+    "nameHindi": "खैरथल-तिजारा",
+    "division": "Jaipur",
+    "slug": "khairthal-tijara",
+    "center": [
+      76.709256,
+      27.922538
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Phalodi",
+    "nameHindi": "फलौदी",
+    "division": "Jodhpur",
+    "slug": "phalodi",
+    "center": [
+      72.47543,
+      27.166106
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Beawar",
+    "nameHindi": "ब्यावर",
+    "division": "Ajmer",
+    "slug": "beawar",
+    "center": [
+      74.188297,
+      26.099323
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Balotra",
+    "nameHindi": "बालोतरा",
+    "division": "Jodhpur",
+    "slug": "balotra",
+    "center": [
+      72.129503,
+      25.874529
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Salumber",
+    "nameHindi": "सलूंबर",
+    "division": "Udaipur",
+    "slug": "salumber",
+    "center": [
+      74.024718,
+      24.197296
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Kotputli-Behror",
+    "nameHindi": "कोटपूतली-बहरोड़",
+    "division": "Jaipur",
+    "slug": "kotputli-behror",
+    "center": [
+      76.242222,
+      27.69797
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Ajmer",
+    "nameHindi": "अजमेर",
+    "division": "Ajmer",
+    "slug": "ajmer",
+    "center": [
+      74.940094,
+      26.258829
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Alwar",
+    "nameHindi": "अलवर",
+    "division": "Jaipur",
+    "slug": "alwar",
+    "center": [
+      76.644351,
+      27.378672
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Banswara",
+    "nameHindi": "बांसवाड़ा",
+    "division": "Banswara",
+    "slug": "banswara",
+    "center": [
+      74.361988,
+      23.47639
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Baran",
+    "nameHindi": "बारां",
+    "division": "Kota",
+    "slug": "baran",
+    "center": [
+      76.747835,
+      24.99563
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Barmer",
+    "nameHindi": "बाड़मेर",
+    "division": "Jodhpur",
+    "slug": "barmer",
+    "center": [
+      71.107431,
+      25.656688
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Bharatpur",
+    "nameHindi": "भरतपुर",
+    "division": "Bharatpur",
+    "slug": "bharatpur",
+    "center": [
+      77.319479,
+      27.048752
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Bhilwara",
+    "nameHindi": "भीलवाड़ा",
+    "division": "Udaipur",
+    "slug": "bhilwara",
+    "center": [
+      74.741898,
+      25.468005
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Bikaner",
+    "nameHindi": "बीकानेर",
+    "division": "Bikaner",
+    "slug": "bikaner",
+    "center": [
+      73.225077,
+      28.102767
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Bundi",
+    "nameHindi": "बूंदी",
+    "division": "Kota",
+    "slug": "bundi",
+    "center": [
+      75.790629,
+      25.485609
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Chittorgarh",
+    "nameHindi": "चित्तौड़गढ़",
+    "division": "Udaipur",
+    "slug": "chittorgarh",
+    "center": [
+      74.775401,
+      24.82224
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Churu",
+    "nameHindi": "चूरू",
+    "division": "Bikaner",
+    "slug": "churu",
+    "center": [
+      74.696404,
+      28.345117
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Dausa",
+    "nameHindi": "दौसा",
+    "division": "Jaipur",
+    "slug": "dausa",
+    "center": [
+      76.510273,
+      26.857541
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Dholpur",
+    "nameHindi": "धौलपुर",
+    "division": "Bharatpur",
+    "slug": "dholpur",
+    "center": [
+      77.702141,
+      26.680863
+    ]
+  },
+  {
+    "type": "district",
+    "name": "Dungarpur",
+    "nameHindi": "डूंगरपुर",
+    "division": "Banswara",
+    "slug": "dungarpur",
+    "center": [
+      73.853138,
+      23.731871
+    ]
+  },
+  {
+    "type": "block",
+    "name": "Gharsana",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Anupgarh",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Ganganagar",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Karanpur",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Padampur",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Raisinghnagar",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Sadulshahar",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Suratgarh",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Vijainagar",
+    "district": "Sri Ganganagar",
+    "district_slug": "sri-ganganagar"
+  },
+  {
+    "type": "block",
+    "name": "Pilibanga",
+    "district": "Hanumangarh",
+    "district_slug": "hanumangarh"
+  },
+  {
+    "type": "block",
+    "name": "Sangaria",
+    "district": "Hanumangarh",
+    "district_slug": "hanumangarh"
+  },
+  {
+    "type": "block",
+    "name": "Tibbi",
+    "district": "Hanumangarh",
+    "district_slug": "hanumangarh"
+  },
+  {
+    "type": "block",
+    "name": "Rawatsar",
+    "district": "Hanumangarh",
+    "district_slug": "hanumangarh"
+  },
+  {
+    "type": "block",
+    "name": "Bhadra",
+    "district": "Hanumangarh",
+    "district_slug": "hanumangarh"
+  },
+  {
+    "type": "block",
+    "name": "Hanumangarh",
+    "district": "Hanumangarh",
+    "district_slug": "hanumangarh"
+  },
+  {
+    "type": "block",
+    "name": "Nohar",
+    "district": "Hanumangarh",
+    "district_slug": "hanumangarh"
+  },
+  {
+    "type": "block",
+    "name": "Jalsu",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Paota",
+    "district": "Kotputli-Behror",
+    "district_slug": "kotputli-behror"
+  },
+  {
+    "type": "block",
+    "name": "Amber",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Bassi",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Chaksu",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Dudu",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Govindgarh",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Jamwa Ramgarh",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Jhotwara",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Kotputli",
+    "district": "Kotputli-Behror",
+    "district_slug": "kotputli-behror"
+  },
+  {
+    "type": "block",
+    "name": "Phagi",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Sambhar",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Sanganer",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Shahpura",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Viratnagar",
+    "district": "Kotputli-Behror",
+    "district_slug": "kotputli-behror"
+  },
+  {
+    "type": "block",
+    "name": "Andhi",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Mauzamabad",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Kotkhawda",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Tunga",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Madhorajpura",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Kishangarh Renwal",
+    "district": "Jaipur",
+    "district_slug": "jaipur"
+  },
+  {
+    "type": "block",
+    "name": "Jaisalmer",
+    "district": "Jaisalmer",
+    "district_slug": "jaisalmer"
+  },
+  {
+    "type": "block",
+    "name": "Sam",
+    "district": "Jaisalmer",
+    "district_slug": "jaisalmer"
+  },
+  {
+    "type": "block",
+    "name": "Sankra",
+    "district": "Jaisalmer",
+    "district_slug": "jaisalmer"
+  },
+  {
+    "type": "block",
+    "name": "Bhaniyana",
+    "district": "Jaisalmer",
+    "district_slug": "jaisalmer"
+  },
+  {
+    "type": "block",
+    "name": "Fatehgarh",
+    "district": "Jaisalmer",
+    "district_slug": "jaisalmer"
+  },
+  {
+    "type": "block",
+    "name": "Mohangarh",
+    "district": "Jaisalmer",
+    "district_slug": "jaisalmer"
+  },
+  {
+    "type": "block",
+    "name": "Nachana",
+    "district": "Jaisalmer",
+    "district_slug": "jaisalmer"
+  },
+  {
+    "type": "block",
+    "name": "Chitalwana",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Ahore",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Bhinmal",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Jalore",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Jaswantpura",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Raniwara",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Sanchore",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Sayla",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Bagoda",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Sarnau",
+    "district": "Jalore",
+    "district_slug": "jalore"
+  },
+  {
+    "type": "block",
+    "name": "Bhawani Mandi",
+    "district": "Jhalawar",
+    "district_slug": "jhalawar"
+  },
+  {
+    "type": "block",
+    "name": "Aklera",
+    "district": "Jhalawar",
+    "district_slug": "jhalawar"
+  },
+  {
+    "type": "block",
+    "name": "Bakani",
+    "district": "Jhalawar",
+    "district_slug": "jhalawar"
+  },
+  {
+    "type": "block",
+    "name": "Dag",
+    "district": "Jhalawar",
+    "district_slug": "jhalawar"
+  },
+  {
+    "type": "block",
+    "name": "Jhalrapatan",
+    "district": "Jhalawar",
+    "district_slug": "jhalawar"
+  },
+  {
+    "type": "block",
+    "name": "Khanpur",
+    "district": "Jhalawar",
+    "district_slug": "jhalawar"
+  },
+  {
+    "type": "block",
+    "name": "Manoharthana",
+    "district": "Jhalawar",
+    "district_slug": "jhalawar"
+  },
+  {
+    "type": "block",
+    "name": "Pirawa (Sunel)",
+    "district": "Jhalawar",
+    "district_slug": "jhalawar"
+  },
+  {
+    "type": "block",
+    "name": "Alsisar",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Buhana",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Chirawa",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Jhunjhunu",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Khetri",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Nawalgarh",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Surajgarh",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Udaipurwati",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Mandawa",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Pilani",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Singhana",
+    "district": "Jhunjhunu",
+    "district_slug": "jhunjhunu"
+  },
+  {
+    "type": "block",
+    "name": "Bawadi",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Sekhala",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Dechu",
+    "district": "Phalodi",
+    "district_slug": "phalodi"
+  },
+  {
+    "type": "block",
+    "name": "Lohawat",
+    "district": "Phalodi",
+    "district_slug": "phalodi"
+  },
+  {
+    "type": "block",
+    "name": "Bapini",
+    "district": "Phalodi",
+    "district_slug": "phalodi"
+  },
+  {
+    "type": "block",
+    "name": "Peepad Sahar",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Tinwari",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Balesar",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Bap",
+    "district": "Phalodi",
+    "district_slug": "phalodi"
+  },
+  {
+    "type": "block",
+    "name": "Bhopalgarh",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Bilara",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Luni",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Mandor",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Osian",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Phalodi",
+    "district": "Phalodi",
+    "district_slug": "phalodi"
+  },
+  {
+    "type": "block",
+    "name": "Shergarh",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Aau",
+    "district": "Phalodi",
+    "district_slug": "phalodi"
+  },
+  {
+    "type": "block",
+    "name": "Dhawa",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Ghantiyali",
+    "district": "Phalodi",
+    "district_slug": "phalodi"
+  },
+  {
+    "type": "block",
+    "name": "Keru",
+    "district": "Jodhpur",
+    "district_slug": "jodhpur"
+  },
+  {
+    "type": "block",
+    "name": "Mandrayal",
+    "district": "Karauli",
+    "district_slug": "karauli"
+  },
+  {
+    "type": "block",
+    "name": "Hindaun",
+    "district": "Karauli",
+    "district_slug": "karauli"
+  },
+  {
+    "type": "block",
+    "name": "Karauli",
+    "district": "Karauli",
+    "district_slug": "karauli"
+  },
+  {
+    "type": "block",
+    "name": "Nadauti",
+    "district": "Karauli",
+    "district_slug": "karauli"
+  },
+  {
+    "type": "block",
+    "name": "Sapotra",
+    "district": "Karauli",
+    "district_slug": "karauli"
+  },
+  {
+    "type": "block",
+    "name": "Todabhim",
+    "district": "Karauli",
+    "district_slug": "karauli"
+  },
+  {
+    "type": "block",
+    "name": "Masalpur",
+    "district": "Karauli",
+    "district_slug": "karauli"
+  },
+  {
+    "type": "block",
+    "name": "Sri Mahaveer Ji",
+    "district": "Karauli",
+    "district_slug": "karauli"
+  },
+  {
+    "type": "block",
+    "name": "Itawa",
+    "district": "Kota",
+    "district_slug": "kota"
+  },
+  {
+    "type": "block",
+    "name": "Khairabad",
+    "district": "Kota",
+    "district_slug": "kota"
+  },
+  {
+    "type": "block",
+    "name": "Ladpura",
+    "district": "Kota",
+    "district_slug": "kota"
+  },
+  {
+    "type": "block",
+    "name": "Sangod",
+    "district": "Kota",
+    "district_slug": "kota"
+  },
+  {
+    "type": "block",
+    "name": "Sultanpur",
+    "district": "Kota",
+    "district_slug": "kota"
+  },
+  {
+    "type": "block",
+    "name": "Khinvsar",
+    "district": "Nagaur",
+    "district_slug": "nagaur"
+  },
+  {
+    "type": "block",
+    "name": "Bherunda",
+    "district": "Nagaur",
+    "district_slug": "nagaur"
+  },
+  {
+    "type": "block",
+    "name": "Degana",
+    "district": "Nagaur",
+    "district_slug": "nagaur"
+  },
+  {
+    "type": "block",
+    "name": "Jayal",
+    "district": "Nagaur",
+    "district_slug": "nagaur"
+  },
+  {
+    "type": "block",
+    "name": "Merta",
+    "district": "Nagaur",
+    "district_slug": "nagaur"
+  },
+  {
+    "type": "block",
+    "name": "Mundwa",
+    "district": "Nagaur",
+    "district_slug": "nagaur"
+  },
+  {
+    "type": "block",
+    "name": "Nagaur",
+    "district": "Nagaur",
+    "district_slug": "nagaur"
+  },
+  {
+    "type": "block",
+    "name": "Riyan Badi",
+    "district": "Nagaur",
+    "district_slug": "nagaur"
+  },
+  {
+    "type": "block",
+    "name": "Bali",
+    "district": "Pali",
+    "district_slug": "pali"
+  },
+  {
+    "type": "block",
+    "name": "Desuri",
+    "district": "Pali",
+    "district_slug": "pali"
+  },
+  {
+    "type": "block",
+    "name": "Jaitaran",
+    "district": "Beawar",
+    "district_slug": "beawar"
+  },
+  {
+    "type": "block",
+    "name": "Kharchi(Mar.Jun)",
+    "district": "Pali",
+    "district_slug": "pali"
+  },
+  {
+    "type": "block",
+    "name": "Pali",
+    "district": "Pali",
+    "district_slug": "pali"
+  },
+  {
+    "type": "block",
+    "name": "Raipur",
+    "district": "Beawar",
+    "district_slug": "beawar"
+  },
+  {
+    "type": "block",
+    "name": "Rani Station",
+    "district": "Pali",
+    "district_slug": "pali"
+  },
+  {
+    "type": "block",
+    "name": "Rohat",
+    "district": "Pali",
+    "district_slug": "pali"
+  },
+  {
+    "type": "block",
+    "name": "Sojat",
+    "district": "Pali",
+    "district_slug": "pali"
+  },
+  {
+    "type": "block",
+    "name": "Sumerpur",
+    "district": "Pali",
+    "district_slug": "pali"
+  },
+  {
+    "type": "block",
+    "name": "Delwada",
+    "district": "Rajsamand",
+    "district_slug": "rajsamand"
+  },
+  {
+    "type": "block",
+    "name": "Amet",
+    "district": "Rajsamand",
+    "district_slug": "rajsamand"
+  },
+  {
+    "type": "block",
+    "name": "Bhim",
+    "district": "Rajsamand",
+    "district_slug": "rajsamand"
+  },
+  {
+    "type": "block",
+    "name": "Deogarh",
+    "district": "Rajsamand",
+    "district_slug": "rajsamand"
+  },
+  {
+    "type": "block",
+    "name": "Khamnor",
+    "district": "Rajsamand",
+    "district_slug": "rajsamand"
+  },
+  {
+    "type": "block",
+    "name": "Kumbhalgarh",
+    "district": "Rajsamand",
+    "district_slug": "rajsamand"
+  },
+  {
+    "type": "block",
+    "name": "Railmagra",
+    "district": "Rajsamand",
+    "district_slug": "rajsamand"
+  },
+  {
+    "type": "block",
+    "name": "Rajsamand",
+    "district": "Rajsamand",
+    "district_slug": "rajsamand"
+  },
+  {
+    "type": "block",
+    "name": "Chauth Ka Barwara",
+    "district": "Sawai Madhopur",
+    "district_slug": "sawai-madhopur"
+  },
+  {
+    "type": "block",
+    "name": "Malarna Doongar",
+    "district": "Sawai Madhopur",
+    "district_slug": "sawai-madhopur"
+  },
+  {
+    "type": "block",
+    "name": "Bamanwas",
+    "district": "Sawai Madhopur",
+    "district_slug": "sawai-madhopur"
+  },
+  {
+    "type": "block",
+    "name": "Bonli",
+    "district": "Sawai Madhopur",
+    "district_slug": "sawai-madhopur"
+  },
+  {
+    "type": "block",
+    "name": "Gangapur City",
+    "district": "Sawai Madhopur",
+    "district_slug": "sawai-madhopur"
+  },
+  {
+    "type": "block",
+    "name": "Khandar",
+    "district": "Sawai Madhopur",
+    "district_slug": "sawai-madhopur"
+  },
+  {
+    "type": "block",
+    "name": "Sawai Madhopur",
+    "district": "Sawai Madhopur",
+    "district_slug": "sawai-madhopur"
+  },
+  {
+    "type": "block",
+    "name": "Patan",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Ajeetgarh",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Nechwa",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Palsana",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Danta Ramgarh",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Dhod",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Fatehpur",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Khandela",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Lachhmangarh",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Neem Ka Thana",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Piprali",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Sri Madhopur",
+    "district": "Sikar",
+    "district_slug": "sikar"
+  },
+  {
+    "type": "block",
+    "name": "Abu Road",
+    "district": "Sirohi",
+    "district_slug": "sirohi"
+  },
+  {
+    "type": "block",
+    "name": "Pindwara",
+    "district": "Sirohi",
+    "district_slug": "sirohi"
+  },
+  {
+    "type": "block",
+    "name": "Reodar",
+    "district": "Sirohi",
+    "district_slug": "sirohi"
+  },
+  {
+    "type": "block",
+    "name": "Sheoganj",
+    "district": "Sirohi",
+    "district_slug": "sirohi"
+  },
+  {
+    "type": "block",
+    "name": "Sirohi",
+    "district": "Sirohi",
+    "district_slug": "sirohi"
+  },
+  {
+    "type": "block",
+    "name": "Peeplu",
+    "district": "Tonk",
+    "district_slug": "tonk"
+  },
+  {
+    "type": "block",
+    "name": "Deoli",
+    "district": "Tonk",
+    "district_slug": "tonk"
+  },
+  {
+    "type": "block",
+    "name": "Malpura",
+    "district": "Tonk",
+    "district_slug": "tonk"
+  },
+  {
+    "type": "block",
+    "name": "Newai",
+    "district": "Tonk",
+    "district_slug": "tonk"
+  },
+  {
+    "type": "block",
+    "name": "Todaraisingh",
+    "district": "Tonk",
+    "district_slug": "tonk"
+  },
+  {
+    "type": "block",
+    "name": "Tonk",
+    "district": "Tonk",
+    "district_slug": "tonk"
+  },
+  {
+    "type": "block",
+    "name": "Uniara",
+    "district": "Tonk",
+    "district_slug": "tonk"
+  },
+  {
+    "type": "block",
+    "name": "Sayra",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Phalasiya",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Rishbhdeo",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Kurabad",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Nayagaon",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Vallabhnagar",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Bargaon",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Bhinder",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Girwa",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Gogunda",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Jhadol",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Kherwara",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Kotra",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Mavli",
+    "district": "Udaipur",
+    "district_slug": "udaipur"
+  },
+  {
+    "type": "block",
+    "name": "Peepal Khoont",
+    "district": "Pratapgarh",
+    "district_slug": "pratapgarh"
+  },
+  {
+    "type": "block",
+    "name": "Arnod",
+    "district": "Pratapgarh",
+    "district_slug": "pratapgarh"
+  },
+  {
+    "type": "block",
+    "name": "Chhoti Sadri",
+    "district": "Pratapgarh",
+    "district_slug": "pratapgarh"
+  },
+  {
+    "type": "block",
+    "name": "Pratapgarh",
+    "district": "Pratapgarh",
+    "district_slug": "pratapgarh"
+  },
+  {
+    "type": "block",
+    "name": "Dalot",
+    "district": "Pratapgarh",
+    "district_slug": "pratapgarh"
+  },
+  {
+    "type": "block",
+    "name": "Dhamotar",
+    "district": "Pratapgarh",
+    "district_slug": "pratapgarh"
+  },
+  {
+    "type": "block",
+    "name": "Suhagpura",
+    "district": "Pratapgarh",
+    "district_slug": "pratapgarh"
+  },
+  {
+    "type": "block",
+    "name": "Dhariawad",
+    "district": "Pratapgarh",
+    "district_slug": "pratapgarh"
+  },
+  {
+    "type": "block",
+    "name": "Nawa",
+    "district": "Didwana-Kuchaman",
+    "district_slug": "didwana-kuchaman"
+  },
+  {
+    "type": "block",
+    "name": "Molasar",
+    "district": "Didwana-Kuchaman",
+    "district_slug": "didwana-kuchaman"
+  },
+  {
+    "type": "block",
+    "name": "Didwana",
+    "district": "Didwana-Kuchaman",
+    "district_slug": "didwana-kuchaman"
+  },
+  {
+    "type": "block",
+    "name": "Kuchaman",
+    "district": "Didwana-Kuchaman",
+    "district_slug": "didwana-kuchaman"
+  },
+  {
+    "type": "block",
+    "name": "Ladnu",
+    "district": "Didwana-Kuchaman",
+    "district_slug": "didwana-kuchaman"
+  },
+  {
+    "type": "block",
+    "name": "Makrana",
+    "district": "Didwana-Kuchaman",
+    "district_slug": "didwana-kuchaman"
+  },
+  {
+    "type": "block",
+    "name": "Parbatsar",
+    "district": "Didwana-Kuchaman",
+    "district_slug": "didwana-kuchaman"
+  },
+  {
+    "type": "block",
+    "name": "Lasadiya",
+    "district": "Salumber",
+    "district_slug": "salumber"
+  },
+  {
+    "type": "block",
+    "name": "Semari",
+    "district": "Salumber",
+    "district_slug": "salumber"
+  },
+  {
+    "type": "block",
+    "name": "Jhallara",
+    "district": "Salumber",
+    "district_slug": "salumber"
+  },
+  {
+    "type": "block",
+    "name": "Jaisamand",
+    "district": "Salumber",
+    "district_slug": "salumber"
+  },
+  {
+    "type": "block",
+    "name": "Salumbar",
+    "district": "Salumber",
+    "district_slug": "salumber"
+  },
+  {
+    "type": "block",
+    "name": "Sarada",
+    "district": "Salumber",
+    "district_slug": "salumber"
+  },
+  {
+    "type": "block",
+    "name": "Arain",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Bhinay",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Jawaja",
+    "district": "Beawar",
+    "district_slug": "beawar"
+  },
+  {
+    "type": "block",
+    "name": "Kekri",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Kishangarh Silora",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Masooda",
+    "district": "Beawar",
+    "district_slug": "beawar"
+  },
+  {
+    "type": "block",
+    "name": "Pisangan",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Srinagar",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Sarwar",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Ajmer Rural",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Sawar",
+    "district": "Ajmer",
+    "district_slug": "ajmer"
+  },
+  {
+    "type": "block",
+    "name": "Bansur",
+    "district": "Kotputli-Behror",
+    "district_slug": "kotputli-behror"
+  },
+  {
+    "type": "block",
+    "name": "Behror",
+    "district": "Kotputli-Behror",
+    "district_slug": "kotputli-behror"
+  },
+  {
+    "type": "block",
+    "name": "Kathumar",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Kishangarh Bas",
+    "district": "Khairthal-Tijara",
+    "district_slug": "khairthal-tijara"
+  },
+  {
+    "type": "block",
+    "name": "Kotkasim",
+    "district": "Khairthal-Tijara",
+    "district_slug": "khairthal-tijara"
+  },
+  {
+    "type": "block",
+    "name": "Laxmangarh",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Mandawar",
+    "district": "Khairthal-Tijara",
+    "district_slug": "khairthal-tijara"
+  },
+  {
+    "type": "block",
+    "name": "Neemrana",
+    "district": "Kotputli-Behror",
+    "district_slug": "kotputli-behror"
+  },
+  {
+    "type": "block",
+    "name": "Rajgarh",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Ramgarh",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Reni",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Thanagazi",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Tijara",
+    "district": "Khairthal-Tijara",
+    "district_slug": "khairthal-tijara"
+  },
+  {
+    "type": "block",
+    "name": "Umren",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Malkheda",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Govindgarh",
+    "district": "Alwar",
+    "district_slug": "alwar"
+  },
+  {
+    "type": "block",
+    "name": "Anandpuri",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Bagidora",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Banswara",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Garhi",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Ghatol",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Kushalgarh",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Sajjangarh",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Chhoti Sarwan",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Gangar Talai",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Arthuna",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Talwara",
+    "district": "Banswara",
+    "district_slug": "banswara"
+  },
+  {
+    "type": "block",
+    "name": "Anta",
+    "district": "Baran",
+    "district_slug": "baran"
+  },
+  {
+    "type": "block",
+    "name": "Atru",
+    "district": "Baran",
+    "district_slug": "baran"
+  },
+  {
+    "type": "block",
+    "name": "Baran (Full)",
+    "district": "Baran",
+    "district_slug": "baran"
+  },
+  {
+    "type": "block",
+    "name": "Chhabra",
+    "district": "Baran",
+    "district_slug": "baran"
+  },
+  {
+    "type": "block",
+    "name": "Chhipabarod",
+    "district": "Baran",
+    "district_slug": "baran"
+  },
+  {
+    "type": "block",
+    "name": "Kishanganj",
+    "district": "Baran",
+    "district_slug": "baran"
+  },
+  {
+    "type": "block",
+    "name": "Shahbad",
+    "district": "Baran",
+    "district_slug": "baran"
+  },
+  {
+    "type": "block",
+    "name": "Mangrol",
+    "district": "Baran",
+    "district_slug": "baran"
+  },
+  {
+    "type": "block",
+    "name": "Baltora",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Barmer",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Baytoo",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Chohtan",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Dhorimanna",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Sheo",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Sindhari",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Siwana",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Kalyanpur",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Patodi",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Samdari",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Gadra Road",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Gira",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Sedwa",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Gudhamalani",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Ramsar",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Dhanau",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Panyla Kla",
+    "district": "Balotra",
+    "district_slug": "balotra"
+  },
+  {
+    "type": "block",
+    "name": "Fagliya",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Aadel",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Barmer Rural",
+    "district": "Barmer",
+    "district_slug": "barmer"
+  },
+  {
+    "type": "block",
+    "name": "Bayana",
+    "district": "Bharatpur",
+    "district_slug": "bharatpur"
+  },
+  {
+    "type": "block",
+    "name": "Deeg",
+    "district": "Deeg",
+    "district_slug": "deeg"
+  },
+  {
+    "type": "block",
+    "name": "Kaman",
+    "district": "Deeg",
+    "district_slug": "deeg"
+  },
+  {
+    "type": "block",
+    "name": "Kumher",
+    "district": "Deeg",
+    "district_slug": "deeg"
+  },
+  {
+    "type": "block",
+    "name": "Nadbai",
+    "district": "Bharatpur",
+    "district_slug": "bharatpur"
+  },
+  {
+    "type": "block",
+    "name": "Nagar Pahari",
+    "district": "Deeg",
+    "district_slug": "deeg"
+  },
+  {
+    "type": "block",
+    "name": "Rupbas",
+    "district": "Bharatpur",
+    "district_slug": "bharatpur"
+  },
+  {
+    "type": "block",
+    "name": "Sewar",
+    "district": "Bharatpur",
+    "district_slug": "bharatpur"
+  },
+  {
+    "type": "block",
+    "name": "Weir",
+    "district": "Bharatpur",
+    "district_slug": "bharatpur"
+  },
+  {
+    "type": "block",
+    "name": "Pahari",
+    "district": "Deeg",
+    "district_slug": "deeg"
+  },
+  {
+    "type": "block",
+    "name": "Uchain",
+    "district": "Bharatpur",
+    "district_slug": "bharatpur"
+  },
+  {
+    "type": "block",
+    "name": "Bhusawar",
+    "district": "Bharatpur",
+    "district_slug": "bharatpur"
+  },
+  {
+    "type": "block",
+    "name": "Asind",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Banera",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Hurda",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Jahazpur",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Kotri",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Mandal",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Mandalgarh",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Raipur",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Sahara",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Shahpura",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Suwana",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Bijoliya",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Kareda",
+    "district": "Bhilwara",
+    "district_slug": "bhilwara"
+  },
+  {
+    "type": "block",
+    "name": "Badnor",
+    "district": "Beawar",
+    "district_slug": "beawar"
+  },
+  {
+    "type": "block",
+    "name": "Bikaner",
+    "district": "Bikaner",
+    "district_slug": "bikaner"
+  },
+  {
+    "type": "block",
+    "name": "Kolayat",
+    "district": "Bikaner",
+    "district_slug": "bikaner"
+  },
+  {
+    "type": "block",
+    "name": "Lunkaransar",
+    "district": "Bikaner",
+    "district_slug": "bikaner"
+  },
+  {
+    "type": "block",
+    "name": "Nokha",
+    "district": "Bikaner",
+    "district_slug": "bikaner"
+  },
+  {
+    "type": "block",
+    "name": "Sri Dungargarh",
+    "district": "Bikaner",
+    "district_slug": "bikaner"
+  },
+  {
+    "type": "block",
+    "name": "Khajuwala",
+    "district": "Bikaner",
+    "district_slug": "bikaner"
+  },
+  {
+    "type": "block",
+    "name": "Panchoo",
+    "district": "Bikaner",
+    "district_slug": "bikaner"
+  },
+  {
+    "type": "block",
+    "name": "Poogal",
+    "district": "Bikaner",
+    "district_slug": "bikaner"
+  },
+  {
+    "type": "block",
+    "name": "Hindoli",
+    "district": "Bundi",
+    "district_slug": "bundi"
+  },
+  {
+    "type": "block",
+    "name": "Keshoraipatan",
+    "district": "Bundi",
+    "district_slug": "bundi"
+  },
+  {
+    "type": "block",
+    "name": "Nainwa",
+    "district": "Bundi",
+    "district_slug": "bundi"
+  },
+  {
+    "type": "block",
+    "name": "Talera",
+    "district": "Bundi",
+    "district_slug": "bundi"
+  },
+  {
+    "type": "block",
+    "name": "Bundi",
+    "district": "Bundi",
+    "district_slug": "bundi"
+  },
+  {
+    "type": "block",
+    "name": "Bari Sadri",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Begun",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Bhadesar",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Bhainsrorgarh",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Bhopalsagar",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Chittorgarh",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Dungla",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Gangrar",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Kapasan",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Nimbahera",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Rashmi",
+    "district": "Chittorgarh",
+    "district_slug": "chittorgarh"
+  },
+  {
+    "type": "block",
+    "name": "Churu",
+    "district": "Churu",
+    "district_slug": "churu"
+  },
+  {
+    "type": "block",
+    "name": "Rajgarh",
+    "district": "Churu",
+    "district_slug": "churu"
+  },
+  {
+    "type": "block",
+    "name": "Ratangarh",
+    "district": "Churu",
+    "district_slug": "churu"
+  },
+  {
+    "type": "block",
+    "name": "Sardarshahar",
+    "district": "Churu",
+    "district_slug": "churu"
+  },
+  {
+    "type": "block",
+    "name": "Sujangarh",
+    "district": "Churu",
+    "district_slug": "churu"
+  },
+  {
+    "type": "block",
+    "name": "Taranagar",
+    "district": "Churu",
+    "district_slug": "churu"
+  },
+  {
+    "type": "block",
+    "name": "Bidasar",
+    "district": "Churu",
+    "district_slug": "churu"
+  },
+  {
+    "type": "block",
+    "name": "Bandikui",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Dausa",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Lalsot",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Mahwa",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Sikrai",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Lawan",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Baswa",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Sikandara",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Nangal Rajawatan",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Ramgarh Pachwara",
+    "district": "Dausa",
+    "district_slug": "dausa"
+  },
+  {
+    "type": "block",
+    "name": "Bari",
+    "district": "Dholpur",
+    "district_slug": "dholpur"
+  },
+  {
+    "type": "block",
+    "name": "Baseri",
+    "district": "Dholpur",
+    "district_slug": "dholpur"
+  },
+  {
+    "type": "block",
+    "name": "Dhaulpur",
+    "district": "Dholpur",
+    "district_slug": "dholpur"
+  },
+  {
+    "type": "block",
+    "name": "Rajakhera",
+    "district": "Dholpur",
+    "district_slug": "dholpur"
+  },
+  {
+    "type": "block",
+    "name": "Saipau",
+    "district": "Dholpur",
+    "district_slug": "dholpur"
+  },
+  {
+    "type": "block",
+    "name": "Sarmathura",
+    "district": "Dholpur",
+    "district_slug": "dholpur"
+  },
+  {
+    "type": "block",
+    "name": "Aspur",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Bichiwara",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Dungarpur",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Sagwara",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Simalwara",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Jothari",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Sabla",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Chikhali",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Galiyakoat",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "block",
+    "name": "Dovada",
+    "district": "Dungarpur",
+    "district_slug": "dungarpur"
+  },
+  {
+    "type": "division",
+    "name": "Bikaner Division",
+    "nameHindi": "बीकानेर संभाग",
+    "slug": "rajasthan-division-bikaner",
+    "center": [
+      73.77698570000001,
+      28.6906108
+    ],
+    "districtCount": 4
+  },
+  {
+    "type": "division",
+    "name": "Jaipur Division",
+    "nameHindi": "जयपुर संभाग",
+    "slug": "rajasthan-division-jaipur",
+    "center": [
+      75.94565829999999,
+      27.4484689
+    ],
+    "districtCount": 7
+  },
+  {
+    "type": "division",
+    "name": "Jodhpur Division",
+    "nameHindi": "जोधपुर संभाग",
+    "slug": "rajasthan-division-jodhpur",
+    "center": [
+      71.67724630000001,
+      26.34336855
+    ],
+    "districtCount": 5
+  },
+  {
+    "type": "division",
+    "name": "Pali Division",
+    "nameHindi": "पाली संभाग",
+    "slug": "rajasthan-division-pali",
+    "center": [
+      72.61846235,
+      25.24889255
+    ],
+    "districtCount": 3
+  },
+  {
+    "type": "division",
+    "name": "Kota Division",
+    "nameHindi": "कोटा संभाग",
+    "slug": "rajasthan-division-kota",
+    "center": [
+      76.34330505,
+      24.81837725
+    ],
+    "districtCount": 4
+  },
+  {
+    "type": "division",
+    "name": "Bharatpur Division",
+    "nameHindi": "भरतपुर संभाग",
+    "slug": "rajasthan-division-bharatpur",
+    "center": [
+      77.12581635,
+      26.782397099999997
+    ],
+    "districtCount": 5
+  },
+  {
+    "type": "division",
+    "name": "Ajmer Division",
+    "nameHindi": "अजमेर संभाग",
+    "slug": "rajasthan-division-ajmer",
+    "center": [
+      74.70135515,
+      26.67766705
+    ],
+    "districtCount": 5
+  },
+  {
+    "type": "division",
+    "name": "Udaipur Division",
+    "nameHindi": "उदयपुर संभाग",
+    "slug": "rajasthan-division-udaipur",
+    "center": [
+      74.40835455,
+      24.913525800000002
+    ],
+    "districtCount": 5
+  },
+  {
+    "type": "division",
+    "name": "Banswara Division",
+    "nameHindi": "बांसवाड़ा संभाग",
+    "slug": "rajasthan-division-banswara",
+    "center": [
+      74.1670711,
+      23.78570985
+    ],
+    "districtCount": 3
+  },
+  {
+    "type": "river",
+    "name": "Chambal River",
+    "nameHindi": "चम्बल नदी (चर्मण्वती)",
+    "slug": "river-chambal",
+    "center": [
+      76.55,
+      25.85
+    ],
+    "origin": "Janapav Hills, Vindhya Range (Mhow, MP)"
+  },
+  {
+    "type": "river",
+    "name": "Banas River",
+    "nameHindi": "बनास नदी (वन की आशा / वशिष्ठी)",
+    "slug": "river-banas",
+    "center": [
+      75.45,
+      25.8
+    ],
+    "origin": "Khamnor Hills, Rajsamand"
+  },
+  {
+    "type": "river",
+    "name": "Luni River",
+    "nameHindi": "लूणी नदी (लवणवती / आधी मीठी आधी खारी)",
+    "slug": "river-luni",
+    "center": [
+      72.85,
+      25.95
+    ],
+    "origin": "Nag Pahar, Ajmer"
+  },
+  {
+    "type": "river",
+    "name": "Mahi River",
+    "nameHindi": "माही नदी (वागड़ की गंगा / कांठल की गंगा)",
+    "slug": "river-mahi",
+    "center": [
+      74.18,
+      23.95
+    ],
+    "origin": "Amjhera, Mehad Lake (Dhar, MP)"
+  },
+  {
+    "type": "river",
+    "name": "Sabarmati River",
+    "nameHindi": "साबरमती नदी",
+    "slug": "river-sabarmati",
+    "center": [
+      73.2,
+      23.9
+    ],
+    "origin": "Padarna Hills, Jhadol Tehsil (Udaipur)"
+  },
+  {
+    "type": "river",
+    "name": "Ghaggar River",
+    "nameHindi": "घग्घर नदी (नट नदी / मृत नदी / सरस्वती)",
+    "slug": "river-ghaggar",
+    "center": [
+      73.85,
+      29.35
+    ],
+    "origin": "Shivalik Hills, Kalka (Himachal Pradesh)"
+  },
+  {
+    "type": "river",
+    "name": "Banganga River",
+    "nameHindi": "बाणगंगा नदी (अर्जुन की गंगा / ताला नदी)",
+    "slug": "river-banganga",
+    "center": [
+      77.05,
+      26.95
+    ],
+    "origin": "Bairath (Viratnagar) Hills, Jaipur/Kotputli"
+  },
+  {
+    "type": "dam",
+    "name": "Rana Pratap Sagar Dam",
+    "nameHindi": "राणा प्रताप सागर बाँध",
+    "slug": "dam-rana-pratap-sagar",
+    "center": [
+      75.5908,
+      24.9247
+    ],
+    "district": "Chittorgarh"
+  },
+  {
+    "type": "dam",
+    "name": "Bisalpur Dam",
+    "nameHindi": "बीसलपुर बाँध",
+    "slug": "dam-bisalpur",
+    "center": [
+      75.4602,
+      25.9261
+    ],
+    "district": "Tonk"
+  },
+  {
+    "type": "dam",
+    "name": "Mahi Bajaj Sagar Dam",
+    "nameHindi": "माही बजाज सागर बाँध",
+    "slug": "dam-mahi-bajaj-sagar",
+    "center": [
+      74.5367,
+      23.6268
+    ],
+    "district": "Banswara"
+  },
+  {
+    "type": "dam",
+    "name": "Jawai Dam",
+    "nameHindi": "जवाई बाँध (मारवाड़ का अमृत सरोवर)",
+    "slug": "dam-jawai",
+    "center": [
+      73.1558,
+      25.1053
+    ],
+    "district": "Pali"
+  },
+  {
+    "type": "dam",
+    "name": "Kota Barrage",
+    "nameHindi": "कोटा बैराज",
+    "slug": "dam-kota-barrage",
+    "center": [
+      75.8344,
+      25.1784
+    ],
+    "district": "Kota"
+  },
+  {
+    "type": "dam",
+    "name": "Jakham Dam",
+    "nameHindi": "जाखम बाँध",
+    "slug": "dam-jakham",
+    "center": [
+      74.52,
+      24.1678
+    ],
+    "district": "Pratapgarh"
+  },
+  {
+    "type": "dam",
+    "name": "Panchana Dam",
+    "nameHindi": "पाँचणा बाँध",
+    "slug": "dam-panchana",
+    "center": [
+      77.0145,
+      26.5412
+    ],
+    "district": "Karauli"
+  },
+  {
+    "type": "dam",
+    "name": "Meja Dam",
+    "nameHindi": "मेजा बाँध",
+    "slug": "dam-meja",
+    "center": [
+      74.5682,
+      25.4124
+    ],
+    "district": "Bhilwara"
+  },
+  {
+    "type": "peak",
+    "name": "Guru Shikhar",
+    "nameHindi": "गुरु शिखर (1722 मी)",
+    "slug": "peak-guru-shikhar",
+    "center": [
+      72.7842,
+      24.6508
+    ],
+    "district": "Sirohi",
+    "altitudeM": 1722
+  },
+  {
+    "type": "peak",
+    "name": "Ser Peak",
+    "nameHindi": "सेर पर्वत (1597 मी)",
+    "slug": "peak-ser",
+    "center": [
+      72.7681,
+      24.6189
+    ],
+    "district": "Sirohi",
+    "altitudeM": 1597
+  },
+  {
+    "type": "peak",
+    "name": "Dilwara Peak",
+    "nameHindi": "दिलवाड़ा (1442 मी)",
+    "slug": "peak-dilwara",
+    "center": [
+      72.7214,
+      24.6012
+    ],
+    "district": "Sirohi",
+    "altitudeM": 1442
+  },
+  {
+    "type": "peak",
+    "name": "Jarga Peak",
+    "nameHindi": "जरगा पर्वत (1431 मी)",
+    "slug": "peak-jarga",
+    "center": [
+      73.5186,
+      24.8464
+    ],
+    "district": "Udaipur",
+    "altitudeM": 1431
+  },
+  {
+    "type": "peak",
+    "name": "Achalgarh Peak",
+    "nameHindi": "अचलगढ़ (1380 मी)",
+    "slug": "peak-achalgarh",
+    "center": [
+      72.7505,
+      24.6223
+    ],
+    "district": "Sirohi",
+    "altitudeM": 1380
+  },
+  {
+    "type": "peak",
+    "name": "Kumbhalgarh Peak",
+    "nameHindi": "कुम्भलगढ़ (1224 मी)",
+    "slug": "peak-kumbhalgarh",
+    "center": [
+      73.5872,
+      25.1478
+    ],
+    "district": "Rajsamand",
+    "altitudeM": 1224
+  },
+  {
+    "type": "peak",
+    "name": "Raghunathgarh Peak",
+    "nameHindi": "रघुनाथगढ़ (1055 मी)",
+    "slug": "peak-raghunathgarh",
+    "center": [
+      75.3417,
+      27.6521
+    ],
+    "district": "Sikar",
+    "altitudeM": 1055
+  },
+  {
+    "type": "peak",
+    "name": "Taragarh Peak",
+    "nameHindi": "तारागढ़ (870 मी)",
+    "slug": "peak-taragarh",
+    "center": [
+      74.6229,
+      26.4436
+    ],
+    "district": "Ajmer",
+    "altitudeM": 870
+  },
+  {
+    "type": "fort",
+    "name": "Chittorgarh Fort",
+    "nameHindi": "चित्तौड़गढ़ दुर्ग (गढ़ों का सिरमौर)",
+    "slug": "fort-chittorgarh",
+    "center": [
+      74.645,
+      24.8879
+    ],
+    "district": "Chittorgarh"
+  },
+  {
+    "type": "fort",
+    "name": "Kumbhalgarh Fort",
+    "nameHindi": "कुम्भलगढ़ दुर्ग (अजेय दुर्ग)",
+    "slug": "fort-kumbhalgarh",
+    "center": [
+      73.5872,
+      25.1478
+    ],
+    "district": "Rajsamand"
+  },
+  {
+    "type": "fort",
+    "name": "Ranthambore Fort",
+    "nameHindi": "रणथंभौर दुर्ग (बख्तरबंद दुर्ग)",
+    "slug": "fort-ranthambore",
+    "center": [
+      76.5419,
+      26.0205
+    ],
+    "district": "Sawai Madhopur"
+  },
+  {
+    "type": "fort",
+    "name": "Mehrangarh Fort",
+    "nameHindi": "मेहरानगढ़ दुर्ग (मयूरध्वजगढ़)",
+    "slug": "fort-mehrangarh",
+    "center": [
+      73.0189,
+      26.298
+    ],
+    "district": "Jodhpur"
+  },
+  {
+    "type": "fort",
+    "name": "Amer Fort",
+    "nameHindi": "आमेर दुर्ग",
+    "slug": "fort-amber",
+    "center": [
+      75.8513,
+      26.9855
+    ],
+    "district": "Jaipur"
+  },
+  {
+    "type": "fort",
+    "name": "Jaisalmer Fort",
+    "nameHindi": "सोनार किला / जैसलमेर दुर्ग",
+    "slug": "fort-jaisalmer",
+    "center": [
+      70.9125,
+      26.9124
+    ],
+    "district": "Jaisalmer"
+  },
+  {
+    "type": "fort",
+    "name": "Gagron Fort",
+    "nameHindi": "गागरोन दुर्ग (जल दुर्ग)",
+    "slug": "fort-gagron",
+    "center": [
+      76.1848,
+      24.6278
+    ],
+    "district": "Jhalawar"
+  },
+  {
+    "type": "fort",
+    "name": "Junagarh Fort",
+    "nameHindi": "जूनागढ़ दुर्ग (जमीन का जेवर)",
+    "slug": "fort-junagarh",
+    "center": [
+      73.3188,
+      28.0219
+    ],
+    "district": "Bikaner"
+  },
+  {
+    "type": "fort",
+    "name": "Taragarh Fort",
+    "nameHindi": "तारागढ़ दुर्ग अजमेर (अजयमेरु / गढ़बीठली)",
+    "slug": "fort-taragarh",
+    "center": [
+      74.6229,
+      26.4436
+    ],
+    "district": "Ajmer"
+  },
+  {
+    "type": "fort",
+    "name": "Lohagarh Fort",
+    "nameHindi": "लोहागढ़ दुर्ग (अजेय मिट्टी दुर्ग)",
+    "slug": "fort-lohagarh",
+    "center": [
+      77.4988,
+      27.2185
+    ],
+    "district": "Bharatpur"
+  }
+]

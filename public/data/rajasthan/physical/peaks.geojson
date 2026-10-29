@@ -1,0 +1,201 @@
+{
+  "type": "FeatureCollection",
+  "name": "Rajasthan_Peaks",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "peak-guru-shikhar",
+      "properties": {
+        "id": "peak-guru-shikhar",
+        "name": "Guru Shikhar",
+        "nameHindi": "गुरु शिखर (1722 मी)",
+        "type": "peak",
+        "altitudeM": 1722,
+        "range": "Southern Aravali (Abu Block)",
+        "district": "Sirohi",
+        "confidence": "verified",
+        "examFacts": [
+          "Highest peak of Rajasthan and the entire Aravali mountain range (1,722 m).",
+          "Col. James Tod hailed it as \"Saints' Pinnacle\" (संतों का शिखर).",
+          "Features temple dedicated to Guru Dattatreya at the pinnacle summit."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.7842,
+          24.6508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peak-ser",
+      "properties": {
+        "id": "peak-ser",
+        "name": "Ser Peak",
+        "nameHindi": "सेर पर्वत (1597 मी)",
+        "type": "peak",
+        "altitudeM": 1597,
+        "range": "Southern Aravali",
+        "district": "Sirohi",
+        "confidence": "verified",
+        "examFacts": [
+          "Second highest mountain peak of Rajasthan (1,597 m)."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.7681,
+          24.6189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peak-dilwara",
+      "properties": {
+        "id": "peak-dilwara",
+        "name": "Dilwara Peak",
+        "nameHindi": "दिलवाड़ा (1442 मी)",
+        "type": "peak",
+        "altitudeM": 1442,
+        "range": "Southern Aravali",
+        "district": "Sirohi",
+        "confidence": "verified",
+        "examFacts": [
+          "Third highest peak of Rajasthan (1,442 m), famous for marble Jain temples."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.7214,
+          24.6012
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peak-jarga",
+      "properties": {
+        "id": "peak-jarga",
+        "name": "Jarga Peak",
+        "nameHindi": "जरगा पर्वत (1431 मी)",
+        "type": "peak",
+        "altitudeM": 1431,
+        "range": "Mewar Aravali",
+        "district": "Udaipur",
+        "confidence": "verified",
+        "examFacts": [
+          "Fourth highest peak of Rajasthan (1,431 m); highest peak located in Udaipur district.",
+          "Area between Jarga and Raga mountains remains evergreen throughout the year and is known as \"Desh-haro\" (देशहरो)."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.5186,
+          24.8464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peak-achalgarh",
+      "properties": {
+        "id": "peak-achalgarh",
+        "name": "Achalgarh Peak",
+        "nameHindi": "अचलगढ़ (1380 मी)",
+        "type": "peak",
+        "altitudeM": 1380,
+        "range": "Abu Block",
+        "district": "Sirohi",
+        "confidence": "verified",
+        "examFacts": [
+          "Fifth highest peak (1,380 m), location of historic Achalgarh Fort renovated by Maharana Kumbha in 1452."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.7505,
+          24.6223
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peak-kumbhalgarh",
+      "properties": {
+        "id": "peak-kumbhalgarh",
+        "name": "Kumbhalgarh Peak",
+        "nameHindi": "कुम्भलगढ़ (1224 मी)",
+        "type": "peak",
+        "altitudeM": 1224,
+        "range": "Mewar Aravali",
+        "district": "Rajsamand",
+        "confidence": "verified",
+        "examFacts": [
+          "Sixth highest peak (1,224 m), crowned by the grand UNESCO World Heritage Fort of Kumbhalgarh."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.5872,
+          25.1478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peak-raghunathgarh",
+      "properties": {
+        "id": "peak-raghunathgarh",
+        "name": "Raghunathgarh Peak",
+        "nameHindi": "रघुनाथगढ़ (1055 मी)",
+        "type": "peak",
+        "altitudeM": 1055,
+        "range": "Northern Aravali (Shekhawati)",
+        "district": "Sikar",
+        "confidence": "verified",
+        "examFacts": [
+          "Highest peak of Northern Aravali (उत्तरी अरावली की सर्वोच्च चोटी - 1,055 m)."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.3417,
+          27.6521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peak-taragarh",
+      "properties": {
+        "id": "peak-taragarh",
+        "name": "Taragarh Peak",
+        "nameHindi": "तारागढ़ (870 मी)",
+        "type": "peak",
+        "altitudeM": 870,
+        "range": "Central Aravali",
+        "district": "Ajmer",
+        "confidence": "verified",
+        "examFacts": [
+          "Famous central Aravali peak overlooking Ajmer city (Highest central peak is Goramji/Moramji 934m, followed by Taragarh 870m)."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.6229,
+          26.4436
+        ]
+      }
+    }
+  ]
+}

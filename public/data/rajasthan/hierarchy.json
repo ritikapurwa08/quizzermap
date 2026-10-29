@@ -1,0 +1,330 @@
+{
+  "sri-ganganagar": {
+    "name": "Sri Ganganagar",
+    "nameHindi": "श्रीगंगानगर",
+    "division": "Bikaner",
+    "slug": "sri-ganganagar",
+    "total_gps": 704,
+    "total_villages": 2964
+  },
+  "hanumangarh": {
+    "name": "Hanumangarh",
+    "nameHindi": "हनुमानगढ़",
+    "division": "Bikaner",
+    "slug": "hanumangarh",
+    "total_gps": 430,
+    "total_villages": 1864
+  },
+  "jaipur": {
+    "name": "Jaipur",
+    "nameHindi": "जयपुर",
+    "division": "Jaipur",
+    "slug": "jaipur",
+    "total_gps": 745,
+    "total_villages": 1864
+  },
+  "jaisalmer": {
+    "name": "Jaisalmer",
+    "nameHindi": "जैसलमेर",
+    "division": "Jodhpur",
+    "slug": "jaisalmer",
+    "total_gps": 223,
+    "total_villages": 521
+  },
+  "jalore": {
+    "name": "Jalore",
+    "nameHindi": "जालौर",
+    "division": "Pali",
+    "slug": "jalore",
+    "total_gps": 328,
+    "total_villages": 653
+  },
+  "jhalawar": {
+    "name": "Jhalawar",
+    "nameHindi": "झालावाड़",
+    "division": "Kota",
+    "slug": "jhalawar",
+    "total_gps": 462,
+    "total_villages": 1538
+  },
+  "jhunjhunu": {
+    "name": "Jhunjhunu",
+    "nameHindi": "झुंझुनूं",
+    "division": "Jaipur",
+    "slug": "jhunjhunu",
+    "total_gps": 372,
+    "total_villages": 762
+  },
+  "jodhpur": {
+    "name": "Jodhpur",
+    "nameHindi": "जोधपुर",
+    "division": "Jodhpur",
+    "slug": "jodhpur",
+    "total_gps": 459,
+    "total_villages": 941
+  },
+  "karauli": {
+    "name": "Karauli",
+    "nameHindi": "करौली",
+    "division": "Bharatpur",
+    "slug": "karauli",
+    "total_gps": 289,
+    "total_villages": 672
+  },
+  "kota": {
+    "name": "Kota",
+    "nameHindi": "कोटा",
+    "division": "Kota",
+    "slug": "kota",
+    "total_gps": 280,
+    "total_villages": 862
+  },
+  "nagaur": {
+    "name": "Nagaur",
+    "nameHindi": "नागौर",
+    "division": "Ajmer",
+    "slug": "nagaur",
+    "total_gps": 325,
+    "total_villages": 1338
+  },
+  "pali": {
+    "name": "Pali",
+    "nameHindi": "पाली",
+    "division": "Pali",
+    "slug": "pali",
+    "total_gps": 306,
+    "total_villages": 829
+  },
+  "rajsamand": {
+    "name": "Rajsamand",
+    "nameHindi": "राजसमंद",
+    "division": "Udaipur",
+    "slug": "rajsamand",
+    "total_gps": 317,
+    "total_villages": 918
+  },
+  "sawai-madhopur": {
+    "name": "Sawai Madhopur",
+    "nameHindi": "सवाई माधोपुर",
+    "division": "Bharatpur",
+    "slug": "sawai-madhopur",
+    "total_gps": 308,
+    "total_villages": 738
+  },
+  "sikar": {
+    "name": "Sikar",
+    "nameHindi": "सीकर",
+    "division": "Jaipur",
+    "slug": "sikar",
+    "total_gps": 555,
+    "total_villages": 1136
+  },
+  "sirohi": {
+    "name": "Sirohi",
+    "nameHindi": "सिरोही",
+    "division": "Pali",
+    "slug": "sirohi",
+    "total_gps": 220,
+    "total_villages": 450
+  },
+  "tonk": {
+    "name": "Tonk",
+    "nameHindi": "टोंक",
+    "division": "Ajmer",
+    "slug": "tonk",
+    "total_gps": 379,
+    "total_villages": 1047
+  },
+  "udaipur": {
+    "name": "Udaipur",
+    "nameHindi": "उदयपुर",
+    "division": "Udaipur",
+    "slug": "udaipur",
+    "total_gps": 706,
+    "total_villages": 2035
+  },
+  "pratapgarh": {
+    "name": "Pratapgarh",
+    "nameHindi": "प्रतापगढ़",
+    "division": "Banswara",
+    "slug": "pratapgarh",
+    "total_gps": 351,
+    "total_villages": 911
+  },
+  "deeg": {
+    "name": "Deeg",
+    "nameHindi": "डीग",
+    "division": "Bharatpur",
+    "slug": "deeg",
+    "total_gps": 255,
+    "total_villages": 0
+  },
+  "didwana-kuchaman": {
+    "name": "Didwana-Kuchaman",
+    "nameHindi": "डीडवाना-कुचामन",
+    "division": "Ajmer",
+    "slug": "didwana-kuchaman",
+    "total_gps": 289,
+    "total_villages": 0
+  },
+  "khairthal-tijara": {
+    "name": "Khairthal-Tijara",
+    "nameHindi": "खैरथल-तिजारा",
+    "division": "Jaipur",
+    "slug": "khairthal-tijara",
+    "total_gps": 212,
+    "total_villages": 0
+  },
+  "phalodi": {
+    "name": "Phalodi",
+    "nameHindi": "फलौदी",
+    "division": "Jodhpur",
+    "slug": "phalodi",
+    "total_gps": 163,
+    "total_villages": 0
+  },
+  "beawar": {
+    "name": "Beawar",
+    "nameHindi": "ब्यावर",
+    "division": "Ajmer",
+    "slug": "beawar",
+    "total_gps": 241,
+    "total_villages": 0
+  },
+  "balotra": {
+    "name": "Balotra",
+    "nameHindi": "बालोतरा",
+    "division": "Jodhpur",
+    "slug": "balotra",
+    "total_gps": 322,
+    "total_villages": 0
+  },
+  "salumber": {
+    "name": "Salumber",
+    "nameHindi": "सलूंबर",
+    "division": "Udaipur",
+    "slug": "salumber",
+    "total_gps": 190,
+    "total_villages": 0
+  },
+  "kotputli-behror": {
+    "name": "Kotputli-Behror",
+    "nameHindi": "कोटपूतली-बहरोड़",
+    "division": "Jaipur",
+    "slug": "kotputli-behror",
+    "total_gps": 266,
+    "total_villages": 0
+  },
+  "ajmer": {
+    "name": "Ajmer",
+    "nameHindi": "अजमेर",
+    "division": "Ajmer",
+    "slug": "ajmer",
+    "total_gps": 307,
+    "total_villages": 972
+  },
+  "alwar": {
+    "name": "Alwar",
+    "nameHindi": "अलवर",
+    "division": "Jaipur",
+    "slug": "alwar",
+    "total_gps": 434,
+    "total_villages": 1886
+  },
+  "banswara": {
+    "name": "Banswara",
+    "nameHindi": "बांसवाड़ा",
+    "division": "Banswara",
+    "slug": "banswara",
+    "total_gps": 603,
+    "total_villages": 1316
+  },
+  "baran": {
+    "name": "Baran",
+    "nameHindi": "बारां",
+    "division": "Kota",
+    "slug": "baran",
+    "total_gps": 450,
+    "total_villages": 1197
+  },
+  "barmer": {
+    "name": "Barmer",
+    "nameHindi": "बाड़मेर",
+    "division": "Jodhpur",
+    "slug": "barmer",
+    "total_gps": 463,
+    "total_villages": 1675
+  },
+  "bharatpur": {
+    "name": "Bharatpur",
+    "nameHindi": "भरतपुर",
+    "division": "Bharatpur",
+    "slug": "bharatpur",
+    "total_gps": 286,
+    "total_villages": 1377
+  },
+  "bhilwara": {
+    "name": "Bhilwara",
+    "nameHindi": "भीलवाड़ा",
+    "division": "Udaipur",
+    "slug": "bhilwara",
+    "total_gps": 598,
+    "total_villages": 1633
+  },
+  "bikaner": {
+    "name": "Bikaner",
+    "nameHindi": "बीकानेर",
+    "division": "Bikaner",
+    "slug": "bikaner",
+    "total_gps": 2023,
+    "total_villages": 2442
+  },
+  "bundi": {
+    "name": "Bundi",
+    "nameHindi": "बूंदी",
+    "division": "Kota",
+    "slug": "bundi",
+    "total_gps": 288,
+    "total_villages": 789
+  },
+  "chittorgarh": {
+    "name": "Chittorgarh",
+    "nameHindi": "चित्तौड़गढ़",
+    "division": "Udaipur",
+    "slug": "chittorgarh",
+    "total_gps": 599,
+    "total_villages": 1594
+  },
+  "churu": {
+    "name": "Churu",
+    "nameHindi": "चूरू",
+    "division": "Bikaner",
+    "slug": "churu",
+    "total_gps": 350,
+    "total_villages": 807
+  },
+  "dausa": {
+    "name": "Dausa",
+    "nameHindi": "दौसा",
+    "division": "Jaipur",
+    "slug": "dausa",
+    "total_gps": 429,
+    "total_villages": 960
+  },
+  "dholpur": {
+    "name": "Dholpur",
+    "nameHindi": "धौलपुर",
+    "division": "Bharatpur",
+    "slug": "dholpur",
+    "total_gps": 256,
+    "total_villages": 603
+  },
+  "dungarpur": {
+    "name": "Dungarpur",
+    "nameHindi": "डूंगरपुर",
+    "division": "Banswara",
+    "slug": "dungarpur",
+    "total_gps": 461,
+    "total_villages": 808
+  }
+}
