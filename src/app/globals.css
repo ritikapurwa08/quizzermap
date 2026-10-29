@@ -39,40 +39,51 @@
 }
 
 :root {
-  --background: 222.2 84% 4.9%;
+  /* Rajasthan Atlas Design Tokens from Audit Report */
+  --canvas: #080D16;
+  --surface-main: #101A29;
+  --surface-raised: #172235;
+  --border-subtle: #34445A;
+  --primary-accent: #F59E0B;
+  --text-primary: #F8FAFC;
+  --text-secondary: #A9B8CB;
+  --state-success: #22C55E;
+  --state-error: #EF4444;
+
+  --background: 220 47% 6%;
   --foreground: 210 40% 98%;
 
-  --card: 222.2 84% 4.9%;
+  --card: 216 44% 11%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 222.2 84% 4.9%;
+  --popover: 216 44% 11%;
   --popover-foreground: 210 40% 98%;
 
   --primary: 38 92% 50%;
   --primary-foreground: 222.2 47.4% 11.2%;
 
-  --secondary: 217.2 32.6% 17.5%;
+  --secondary: 217 39% 15%;
   --secondary-foreground: 210 40% 98%;
 
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
+  --muted: 217 39% 15%;
+  --muted-foreground: 215 20% 70%;
 
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
+  --accent: 38 92% 50%;
+  --accent-foreground: 222.2 47.4% 11.2%;
 
-  --destructive: 0 62.8% 30.6%;
+  --destructive: 0 84% 60%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
+  --border: 216 27% 28%;
+  --input: 216 27% 28%;
   --ring: 38 92% 50%;
 
   --radius: 0.75rem;
 }
 
 body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background-color: var(--canvas);
+  color: var(--text-primary);
   overflow: hidden;
   user-select: none;
   height: 100%;

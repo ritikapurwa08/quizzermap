@@ -2,67 +2,51 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import LayerManager from '@/features/map/LayerManager';
-import MapControls from '@/features/map/MapControls';
-import MapLegend from '@/features/map/MapLegend';
-import MapSearch from '@/features/map/MapSearch';
-import FeaturePanel from '@/features/map/FeaturePanel';
-import QuizEngine from '@/features/quiz/QuizEngine';
-import SaintsQuizModal from '@/features/quiz/SaintsQuizModal';
-import LivestockMapExplorer from '@/features/livestock/LivestockMapExplorer';
+import AtlasHeader from '@/features/map/AtlasHeader';
+import DistrictSearch from '@/features/map/DistrictSearch';
+import DistrictCard from '@/features/map/DistrictCard';
+import RecallQuiz from '@/features/quiz/RecallQuiz';
 import { useMapStore } from '@/stores/mapStore';
 
 // Dynamically import MapContainer to avoid SSR issues with MapLibre GL WebGL
 const MapContainer = dynamic(() => import('@/features/map/MapContainer'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-400 gap-3">
-      <div className="w-10 h-10 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
-      <div className="text-sm font-semibold tracking-wide text-slate-300">
-        Initializing MapLibre GL GIS Engine...
+    <div className="w-full h-full min-h-screen bg-[#080D16] flex flex-col items-center justify-center text-slate-400 gap-3">
+      <div className="w-10 h-10 border-2 border-[#F59E0B] border-t-transparent rounded-full animate-spin" />
+      <div className="text-sm font-semibold tracking-wide text-slate-200">
+        मानचित्र लोड हो रहा है (Loading MapLibre Engine)...
       </div>
-      <div className="text-xs text-slate-500">Loading Survey of India Vector Boundaries</div>
+      <div className="text-xs text-slate-500">राजस्थान 41 जिला सीमांकन (Location Only)</div>
     </div>
   )
 });
 
 export default function AtlasHomePage() {
-  const mapMode = useMapStore((s) => s.mapMode);
+  const activeMode = useMapStore((s) => s.activeMode);
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden bg-slate-950">
-      {/* 1. Primary Full-Viewport MapLibre Engine (Visual Hero Interface) */}
+    <main className="relative w-screen h-screen overflow-hidden bg-[#080D16]">
+      {/* 1. Primary Full-Viewport MapLibre Engine */}
       <div className="absolute inset-0 w-full h-full z-0">
         <MapContainer />
       </div>
 
-      {/* 2. Left Collapsible Layer & Topic Navigation */}
-      <LayerManager />
+      {/* 2. Top Navigation Bar */}
+      <AtlasHeader />
 
-      {/* 3. Global Floating Search (Top Left) */}
-      {mapMode !== 'QUIZ' && (
-        <div className="absolute top-4 left-16 z-20 hidden sm:block">
-          <MapSearch />
+      {/* 3. Mobile Floating Search Bar (Explore Mode only) */}
+      {activeMode === 'explore' && (
+        <div className="md:hidden absolute top-16 inset-x-3 z-20 flex justify-center">
+          <DistrictSearch />
         </div>
       )}
 
-      {/* 4. Floating Top Mode & Focus Camera Controls */}
-      {mapMode !== 'QUIZ' && <MapControls />}
+      {/* 4. District Location Card / Drawer */}
+      <DistrictCard />
 
-      {/* 5. Dynamic Seterra-Style Quiz Overlay */}
-      <QuizEngine />
-
-      {/* 6. Comprehensive Saints & Shrines Mega Quiz Modal (385 Questions) */}
-      <SaintsQuizModal />
-
-      {/* 6b. Comprehensive Livestock Wealth & 20th Census Explorer */}
-      <LivestockMapExplorer />
-
-      {/* 7. Floating Dynamic Layer Legend */}
-      <MapLegend />
-
-      {/* 8. Right Collapsible Feature Information Panel & Mobile Bottom Sheet */}
-      <FeaturePanel />
+      {/* 5. Location Recall Quiz Overlay & Summary */}
+      <RecallQuiz />
     </main>
   );
 }
