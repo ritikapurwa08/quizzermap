@@ -1,21 +1,10 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Rajasthan GK & Map Explorer | 41 District Interactive Map",
+  title: 'Rajasthan Visual Study Atlas | 41-District Map Platform',
   description:
-    "Master Rajasthan Art & Culture, Forts, Temples, Rivers, and Geography with the gamified 41-District Interactive Map Quiz.",
+    'Desktop-first modular visual study and revision atlas for Rajasthan Geography, History, Art & Culture, and Polity on the 41-district map.',
 };
 
 export default function RootLayout({
@@ -24,11 +13,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="hi"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100 selection:bg-amber-500 selection:text-slate-950 overflow-hidden">
+    <html lang="hi" className="h-full antialiased">
+      <body className="h-full w-full bg-[#070C14] text-slate-100 selection:bg-amber-500 selection:text-slate-950 overflow-hidden">
         {children}
       </body>
     </html>

@@ -4,160 +4,125 @@
 @source "../";
 @source "../../src";
 
-@theme {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-}
-
 :root {
-  /* Rajasthan Atlas Design Tokens from Audit Report */
-  --canvas: #080D16;
-  --surface-main: #101A29;
-  --surface-raised: #172235;
-  --border-subtle: #34445A;
-  --primary-accent: #F59E0B;
-  --text-primary: #F8FAFC;
-  --text-secondary: #A9B8CB;
-  --state-success: #22C55E;
-  --state-error: #EF4444;
-
-  --background: 220 47% 6%;
-  --foreground: 210 40% 98%;
-
-  --card: 216 44% 11%;
-  --card-foreground: 210 40% 98%;
-
-  --popover: 216 44% 11%;
-  --popover-foreground: 210 40% 98%;
-
-  --primary: 38 92% 50%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-
-  --secondary: 217 39% 15%;
-  --secondary-foreground: 210 40% 98%;
-
-  --muted: 217 39% 15%;
-  --muted-foreground: 215 20% 70%;
-
-  --accent: 38 92% 50%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 216 27% 28%;
-  --input: 216 27% 28%;
-  --ring: 38 92% 50%;
-
-  --radius: 0.75rem;
+  --canvas: #070c14;
+  --surface: #0b121e;
+  --surface-raised: #111b2b;
+  --border-subtle: #27364b;
+  --accent: #f59e0b;
 }
 
+html,
 body {
-  background-color: var(--canvas);
-  color: var(--text-primary);
-  overflow: hidden;
-  user-select: none;
   height: 100%;
   width: 100%;
+  background-color: var(--canvas);
+  color: #f8fafc;
+  font-family: 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', system-ui, sans-serif;
+  overflow: hidden;
 }
 
-.maplibregl-map {
-  width: 100% !important;
-  height: 100% !important;
-  position: absolute !important;
-  inset: 0 !important;
-}
-
-.maplibregl-canvas-container {
-  width: 100% !important;
-  height: 100% !important;
-}
-
+.maplibregl-map,
+.maplibregl-canvas-container,
 .maplibregl-canvas {
   width: 100% !important;
   height: 100% !important;
 }
 
-/* Custom Scrollbar */
+/* Sharp rectangular scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: #070c14;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 158, 11, 0.4);
-  border-radius: 9999px;
+  background: #27364b;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.8);
+  background: #f59e0b;
 }
 
-@keyframes pulse-emerald {
-  0%, 100% {
-    filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.5));
-  }
-  50% {
-    filter: drop-shadow(0 0 25px rgba(16, 185, 129, 1));
-  }
+/* District labels on MapLibre DOM layer */
+.rj-district-label {
+  text-shadow:
+    0 1px 3px rgba(7, 12, 20, 0.98),
+    0 0 6px rgba(7, 12, 20, 0.95);
+  line-height: 1.1;
 }
 
-@keyframes shake-red {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-4px); }
-  40%, 80% { transform: translateX(4px); }
+.rj-district-label .rj-label-hi {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
 }
 
-.animate-pulse-emerald {
-  animation: pulse-emerald 0.5s ease-in-out infinite;
+.rj-district-label .rj-label-en {
+  font-size: 8.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.animate-shake-red {
-  animation: shake-red 0.4s ease-in-out;
+.rj-district-label[data-priority="true"] .rj-label-hi {
+  color: #ffffff;
+  font-weight: 700;
 }
 
-@keyframes waterFlow {
-  from {
-    stroke-dashoffset: 44;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+.rj-district-label[data-priority="true"] .rj-label-en {
+  color: #fde68a;
 }
 
-.animate-waterFlow {
-  animation: waterFlow 1.2s linear infinite;
+/* Interactive Pin Markers */
+.rj-pin-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.rj-pin-diamond {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border: 1.5px solid #070c14;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.rj-pin-marker:hover .rj-pin-diamond,
+.rj-pin-marker[data-active="true"] .rj-pin-diamond {
+  transform: rotate(45deg) scale(1.25);
+  box-shadow: 0 0 0 2px #f59e0b;
+}
+
+.rj-pin-tag {
+  background: rgba(11, 18, 30, 0.92);
+  border: 1px solid #334660;
+  color: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.rj-pin-marker[data-active="true"] .rj-pin-tag {
+  border-color: #f59e0b;
+  color: #fcd34d;
+}
+
+/* Callout Labels (Angles / Regions / Isohyets) */
+.rj-callout-inner {
+  background: rgba(7, 12, 20, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  padding: 2px 6px;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
