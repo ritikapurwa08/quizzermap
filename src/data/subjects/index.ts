@@ -11,7 +11,7 @@ export const SUBJECTS: SubjectConfig[] = [
   politySubject,
 ];
 
-export const DEFAULT_ROUTE = '/geography/physical-divisions/western-desert';
+export const DEFAULT_ROUTE = '/geography/general-intro/divisions-and-41-districts';
 
 export function getSubject(subjectSlug: string): SubjectConfig | undefined {
   return SUBJECTS.find((s) => s.slug === subjectSlug);

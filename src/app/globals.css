@@ -1,128 +1,43 @@
 @import "tailwindcss";
-@import "maplibre-gl/dist/maplibre-gl.css";
 
 @source "../";
 @source "../../src";
 
 :root {
-  --canvas: #070c14;
-  --surface: #0b121e;
-  --surface-raised: #111b2b;
-  --border-subtle: #27364b;
-  --accent: #f59e0b;
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --border-subtle: #cbd5e1;
+  --accent: #d97706;
 }
 
 html,
 body {
   height: 100%;
   width: 100%;
-  background-color: var(--canvas);
-  color: #f8fafc;
+  background-color: #ffffff;
+  color: #0f172a;
   font-family: 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', system-ui, sans-serif;
   overflow: hidden;
 }
 
-.maplibregl-map,
-.maplibregl-canvas-container,
-.maplibregl-canvas {
-  width: 100% !important;
-  height: 100% !important;
+* {
+  border-radius: 0 !important;
 }
 
-/* Sharp rectangular scrollbars */
+/* Sharp rectangular scrollbars (Pure White Theme) */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070c14;
+  background: #ffffff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27364b;
+  background: #cbd5e1;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
-}
-
-/* District labels on MapLibre DOM layer */
-.rj-district-label {
-  text-shadow:
-    0 1px 3px rgba(7, 12, 20, 0.98),
-    0 0 6px rgba(7, 12, 20, 0.95);
-  line-height: 1.1;
-}
-
-.rj-district-label .rj-label-hi {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #e2e8f0;
-  white-space: nowrap;
-}
-
-.rj-district-label .rj-label-en {
-  font-size: 8.5px;
-  font-weight: 500;
-  color: #94a3b8;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.rj-district-label[data-priority="true"] .rj-label-hi {
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.rj-district-label[data-priority="true"] .rj-label-en {
-  color: #fde68a;
-}
-
-/* Interactive Pin Markers */
-.rj-pin-marker {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-}
-
-.rj-pin-diamond {
-  width: 10px;
-  height: 10px;
-  transform: rotate(45deg);
-  border: 1.5px solid #070c14;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
-  flex-shrink: 0;
-  transition: transform 0.15s ease;
-}
-
-.rj-pin-marker:hover .rj-pin-diamond,
-.rj-pin-marker[data-active="true"] .rj-pin-diamond {
-  transform: rotate(45deg) scale(1.25);
-  box-shadow: 0 0 0 2px #f59e0b;
-}
-
-.rj-pin-tag {
-  background: rgba(11, 18, 30, 0.92);
-  border: 1px solid #334660;
-  color: #f8fafc;
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 6px;
-  white-space: nowrap;
-}
-
-.rj-pin-marker[data-active="true"] .rj-pin-tag {
-  border-color: #f59e0b;
-  color: #fcd34d;
-}
-
-/* Callout Labels (Angles / Regions / Isohyets) */
-.rj-callout-inner {
-  background: rgba(7, 12, 20, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  padding: 2px 6px;
-  white-space: nowrap;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  background: #0f172a;
 }

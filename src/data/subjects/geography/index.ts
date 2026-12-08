@@ -1,21 +1,41 @@
 import type { SubjectConfig } from '@/types/map-state';
+import { generalIntroStates } from './general-intro';
 import { physicalDivisionsStates } from './physical-divisions';
+import { climateStates } from './climate';
 
 export const geographySubject: SubjectConfig = {
   id: 'geography',
   slug: 'geography',
   title: 'Geography',
   titleHindi: 'भूगोल',
-  description: 'Physical divisions, drainage systems, lakes, dams, and climate maps.',
+  description: 'Intro, physical divisions, climate, rivers, lakes & dams.',
   topics: [
+    {
+      id: 'geo-general-intro',
+      slug: 'general-intro',
+      subject: 'geography',
+      title: 'Intro, Extent & Borders',
+      titleHindi: 'सामान्य परिचय व सीमाएँ',
+      description: '41 districts, 7 divisions, shapes, extent, Tropic of Cancer & borders.',
+      states: generalIntroStates,
+    },
     {
       id: 'geo-physical-divisions',
       slug: 'physical-divisions',
       subject: 'geography',
       title: 'Physical Divisions',
       titleHindi: 'भौतिक विभाजन',
-      description: 'Thar desert, Aravalli range, Eastern plains, Hadoti plateau & GBF.',
+      description: 'Thar desert, 9 dunes, Bangar, Aravalli peaks/passes, plains & Hadoti.',
       states: physicalDivisionsStates,
+    },
+    {
+      id: 'geo-climate',
+      slug: 'climate',
+      subject: 'geography',
+      title: 'Climate',
+      titleHindi: 'राजस्थान की जलवायु',
+      description: 'IMD 5 regions, Köppen & Trewartha, Monsoon, Isobars/Isotherms & Extremes.',
+      states: climateStates,
     },
     {
       id: 'geo-rivers',
