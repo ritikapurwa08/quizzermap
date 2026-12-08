@@ -1,0 +1,121 @@
+{
+  "stateId": "geo-clim-isobars-isotherms",
+  "updatedAt": "2026-12-08T04:57:43.247Z",
+  "typography": {
+    "fontFamily": "'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif",
+    "districtFontSize": 9.5,
+    "districtFontWeight": 600,
+    "districtHaloWidth": 2.6,
+    "showDistrictNames": true,
+    "showDistrictBorders": true,
+    "calloutTitleSize": 10.5,
+    "calloutSubtitleSize": 9,
+    "calloutMaxWidth": 240,
+    "legendFontSize": 9.5,
+    "titleFontSize": 15
+  },
+  "palette": [
+    "#F59E0B",
+    "#0EA5E9",
+    "#10B981",
+    "#EF4444",
+    "#8B5CF6",
+    "#D97706",
+    "#0284C7",
+    "#334155"
+  ],
+  "canvasPadding": {
+    "top": 24,
+    "right": 40,
+    "bottom": 24,
+    "left": 40
+  },
+  "legendPosition": "bottom-left",
+  "districts": {},
+  "pins": [
+    {
+      "id": "base-ec-ext-july-low",
+      "title": "जुलाई: उत्तर-पश्चिम में न्यून वायुदाब (997 Mb)",
+      "subtitle": "उच्च तापमान के कारण मानसून को आकर्षित करता है",
+      "x": 549.6,
+      "y": 317.7,
+      "color": "#DC2626",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 329,
+      "labelY": 215,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-line-curve-997mb",
+      "title": "997 Mb",
+      "x": 445.5,
+      "y": 380.3,
+      "color": "#DC2626",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 303,
+      "labelY": 311,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-line-curve-998mb",
+      "title": "998 Mb",
+      "x": 509.5,
+      "y": 505.7,
+      "color": "#EA580C",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 295,
+      "labelY": 375,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-line-curve-999mb",
+      "title": "999 Mb",
+      "x": 605.6,
+      "y": 550.4,
+      "color": "#B45309",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 313,
+      "labelY": 451,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-line-curve-1000mb",
+      "title": "1000 Mb",
+      "x": 653.6,
+      "y": 604.1,
+      "color": "#0284C7",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 312,
+      "labelY": 518,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-july-high",
+      "title": "दक्षिण-पूर्व: 1000 Mb समवायुदाब",
+      "subtitle": "वायुदाब वक्र दक्षिण-पूर्व से उत्तर-पश्चिम घटते हैं",
+      "x": 901.6,
+      "y": 554.9,
+      "color": "#0284C7",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 1048,
+      "labelY": 676,
+      "lineStyle": "elbow"
+    }
+  ],
+  "paths": [],
+  "deletedPinIds": [
+    "base-ec-ext-july-low",
+    "base-line-curve-997mb",
+    "base-line-curve-998mb",
+    "base-line-curve-999mb",
+    "base-line-curve-1000mb",
+    "base-ec-ext-july-high"
+  ],
+  "deletedPathIds": []
+}

@@ -1,0 +1,139 @@
+{
+  "stateId": "geo-clim-imd-5-regions",
+  "updatedAt": "2026-12-08T04:30:40.275Z",
+  "typography": {
+    "fontFamily": "'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif",
+    "districtFontSize": 9.5,
+    "districtFontWeight": 600,
+    "districtHaloWidth": 2.6,
+    "showDistrictNames": true,
+    "showDistrictBorders": true,
+    "calloutTitleSize": 10.5,
+    "calloutSubtitleSize": 9,
+    "calloutMaxWidth": 240,
+    "legendFontSize": 9.5,
+    "titleFontSize": 15
+  },
+  "palette": [
+    "#F59E0B",
+    "#0EA5E9",
+    "#10B981",
+    "#EF4444",
+    "#8B5CF6",
+    "#D97706",
+    "#0284C7",
+    "#334155"
+  ],
+  "canvasPadding": {
+    "top": 24,
+    "right": 40,
+    "bottom": 24,
+    "left": 40
+  },
+  "legendPosition": "bottom-left",
+  "districts": {},
+  "pins": [
+    {
+      "id": "base-ec-ext-rep-jaisalmer",
+      "title": "प्रतिनिधि जिला: जैसलमेर (शुष्क)",
+      "subtitle": "0–20 cm • मरुद्भिद • रेतीली बलुई",
+      "x": 502.3,
+      "y": 370.5,
+      "color": "#B45309",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 270,
+      "labelY": 256,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-rep-jodhpur",
+      "title": "प्रतिनिधि जिला: जोधपुर (अर्द्धशुष्क)",
+      "subtitle": "20–40 cm • स्टेपी/काँटेदार • भूरी रेतीली",
+      "x": 657.6,
+      "y": 426,
+      "color": "#C2410C",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 267,
+      "labelY": 372,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-rep-abu",
+      "title": "माउंट आबू (सिरोही): अतिआर्द्र द्वीप",
+      "subtitle": "150 cm Max Rainfall Place",
+      "x": 647.2,
+      "y": 577.3,
+      "color": "#047857",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 275,
+      "labelY": 474,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-pin-pin-mount-abu-imd",
+      "title": "माउंट आबू (अतिआर्द्र — 150 सेमी)",
+      "subtitle": "Mount Abu (Sirohi)",
+      "x": 647.2,
+      "y": 577.3,
+      "color": "#047857",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 337,
+      "labelY": 562,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-rep-jaipur",
+      "title": "प्रतिनिधि जिला: जयपुर (उपार्द्र)",
+      "subtitle": "40–60 cm • पतझड़/पर्वतीय • पर्वतीय/जलोढ़",
+      "x": 892.8,
+      "y": 370.5,
+      "color": "#4D7C0F",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 1087,
+      "labelY": 211,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-rep-sm",
+      "title": "प्रतिनिधि जिला: सवाई माधोपुर (आर्द्र)",
+      "subtitle": "60–80 cm • सघन पतझड़ • जलोढ़/दोमट",
+      "x": 937.6,
+      "y": 450.2,
+      "color": "#0369A1",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 1151,
+      "labelY": 306,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-rep-jhalawar",
+      "title": "प्रतिनिधि जिला: झालावाड़ (अतिआर्द्र)",
+      "subtitle": "80–150 cm • सागवान/सवाना • काली (वर्टीसोल्स)",
+      "x": 922.4,
+      "y": 578.2,
+      "color": "#047857",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 1153,
+      "labelY": 463,
+      "lineStyle": "elbow"
+    }
+  ],
+  "paths": [],
+  "deletedPinIds": [
+    "base-ec-ext-rep-jaisalmer",
+    "base-ec-ext-rep-jodhpur",
+    "base-ec-ext-rep-abu",
+    "base-pin-pin-mount-abu-imd",
+    "base-ec-ext-rep-jaipur",
+    "base-ec-ext-rep-sm",
+    "base-ec-ext-rep-jhalawar"
+  ],
+  "deletedPathIds": []
+}

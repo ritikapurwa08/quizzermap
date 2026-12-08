@@ -1,7 +1,26 @@
 /**
- * MS Word Ready High-Res Exporter (SVG & 300 DPI / 3x Scale PNG)
- * Auto-crops tight margins around all map + callout + legend elements on a pure #FFFFFF background.
+ * MS Word Ready High-Res Exporter (SVG & 2x / 3x 300 DPI / 4x Scale PNG)
+ * Auto-crops tight margins around all map + callout + legend elements on a pure #FFFFFF background
+ * and preserves exact typography & computed SVG styles.
  */
+
+export interface ExportOptions {
+  scale?: number;            // 2 | 3 | 4 (default 3 = 300 DPI for MS Word)
+  whiteBackground?: boolean; // default true
+  autoTightCrop?: boolean;   // default true
+  fontFamily?: string;
+}
+
+function parseViewBox(svg: SVGSVGElement): { x: number; y: number; width: number; height: number } {
+  const vb = svg.getAttribute('viewBox');
+  if (vb) {
+    const parts = vb.trim().split(/[\s,]+/).map(Number);
+    if (parts.length === 4 && parts.every((n) => Number.isFinite(n))) {
+      return { x: parts[0], y: parts[1], width: parts[2], height: parts[3] };
+    }
+  }
+  return { x: 0, y: 0, width: 1480, height: 1020 };
+}
 
 function computeTightExportBox(svg: SVGSVGElement): {
   x: number;
@@ -29,10 +48,10 @@ function computeTightExportBox(svg: SVGSVGElement): {
   });
 
   if (!Number.isFinite(minX)) {
-    return { x: 0, y: 0, width: 1200, height: 900 };
+    return parseViewBox(svg);
   }
 
-  const pad = 22;
+  const pad = 20;
   return {
     x: Math.floor(minX - pad),
     y: Math.floor(minY - pad),
@@ -41,13 +60,45 @@ function computeTightExportBox(svg: SVGSVGElement): {
   };
 }
 
-function prepareStandaloneSvg(svgElement: SVGSVGElement): {
+function inlineComputedTypography(sourceRoot: SVGSVGElement, cloneRoot: SVGSVGElement, fallbackFont: string) {
+  const srcTexts = sourceRoot.querySelectorAll('text');
+  const dstTexts = cloneRoot.querySelectorAll('text');
+
+  dstTexts.forEach((dst, idx) => {
+    const src = srcTexts[idx];
+    if (!src) return;
+    const cs = window.getComputedStyle(src);
+    if (!dst.getAttribute('font-family')) {
+      dst.setAttribute('font-family', cs.fontFamily || fallbackFont);
+    }
+    if (!dst.getAttribute('font-size')) {
+      dst.setAttribute('font-size', cs.fontSize || '10px');
+    }
+    if (!dst.getAttribute('font-weight')) {
+      dst.setAttribute('font-weight', cs.fontWeight || '600');
+    }
+  });
+}
+
+function prepareStandaloneSvg(
+  svgElement: SVGSVGElement,
+  options: ExportOptions = {}
+): {
   svgString: string;
   width: number;
   height: number;
 } {
-  const box = computeTightExportBox(svgElement);
+  const autoTightCrop = options.autoTightCrop ?? true;
+  const whiteBackground = options.whiteBackground ?? true;
+  const fontStack =
+    options.fontFamily ||
+    "'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', 'Mangal', Arial, sans-serif";
+
+  const box = autoTightCrop ? computeTightExportBox(svgElement) : parseViewBox(svgElement);
   const clone = svgElement.cloneNode(true) as SVGSVGElement;
+
+  // Inline computed typography before removing nodes so index alignment matches 1:1
+  inlineComputedTypography(svgElement, clone, fontStack);
 
   // Remove interactive-only elements (selection outlines, drag handles, hints)
   clone.querySelectorAll('[data-no-export="true"]').forEach((el) => el.remove());
@@ -57,23 +108,39 @@ function prepareStandaloneSvg(svgElement: SVGSVGElement): {
   clone.setAttribute('viewBox', `${box.x} ${box.y} ${box.width} ${box.height}`);
   clone.setAttribute('width', String(box.width));
   clone.setAttribute('height', String(box.height));
-  clone.style.backgroundColor = '#FFFFFF';
-  clone.style.fontFamily =
-    "'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', Arial, sans-serif";
+  clone.style.backgroundColor = whiteBackground ? '#FFFFFF' : 'transparent';
+  clone.style.fontFamily = fontStack;
 
-  // Insert pure #FFFFFF background rect as first child after <defs>
-  const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-  bg.setAttribute('x', String(box.x));
-  bg.setAttribute('y', String(box.y));
-  bg.setAttribute('width', String(box.width));
-  bg.setAttribute('height', String(box.height));
-  bg.setAttribute('fill', '#FFFFFF');
+  // Ensure <defs> includes embedded base SVG CSS rules for Word / Vector editors
+  let defs = clone.querySelector('defs');
+  if (!defs) {
+    defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    clone.insertBefore(defs, clone.firstChild);
+  }
 
-  const defs = clone.querySelector('defs');
-  if (defs && defs.nextSibling) {
-    clone.insertBefore(bg, defs.nextSibling);
-  } else {
-    clone.insertBefore(bg, clone.firstChild);
+  const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+  styleEl.setAttribute('type', 'text/css');
+  styleEl.textContent = `
+    text, tspan {
+      font-family: ${fontStack};
+      paint-order: stroke;
+      stroke-linejoin: round;
+    }
+  `;
+  defs.appendChild(styleEl);
+
+  if (whiteBackground) {
+    const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    bg.setAttribute('x', String(box.x));
+    bg.setAttribute('y', String(box.y));
+    bg.setAttribute('width', String(box.width));
+    bg.setAttribute('height', String(box.height));
+    bg.setAttribute('fill', '#FFFFFF');
+    if (defs.nextSibling) {
+      clone.insertBefore(bg, defs.nextSibling);
+    } else {
+      clone.appendChild(bg);
+    }
   }
 
   const serializer = new XMLSerializer();
@@ -93,8 +160,12 @@ function triggerDownload(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function exportSvgForWord(svgElement: SVGSVGElement, fileBaseName: string) {
-  const { svgString } = prepareStandaloneSvg(svgElement);
+export function exportSvgForWord(
+  svgElement: SVGSVGElement,
+  fileBaseName: string,
+  options: ExportOptions = {}
+) {
+  const { svgString } = prepareStandaloneSvg(svgElement, options);
   const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
   triggerDownload(blob, `${fileBaseName}.svg`);
 }
@@ -102,9 +173,14 @@ export function exportSvgForWord(svgElement: SVGSVGElement, fileBaseName: string
 export async function exportPngForWord(
   svgElement: SVGSVGElement,
   fileBaseName: string,
-  scale = 3
+  scaleOrOptions: number | ExportOptions = 3
 ): Promise<void> {
-  const { svgString, width, height } = prepareStandaloneSvg(svgElement);
+  const options: ExportOptions =
+    typeof scaleOrOptions === 'number' ? { scale: scaleOrOptions } : scaleOrOptions;
+  const scale = options.scale ?? 3;
+  const whiteBackground = options.whiteBackground ?? true;
+
+  const { svgString, width, height } = prepareStandaloneSvg(svgElement, options);
   const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
   const url = URL.createObjectURL(svgBlob);
 
@@ -122,8 +198,10 @@ export async function exportPngForWord(
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D context unavailable');
 
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (whiteBackground) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
     ctx.scale(scale, scale);
     ctx.drawImage(img, 0, 0, width, height);
 
@@ -131,7 +209,8 @@ export async function exportPngForWord(
       canvas.toBlob((b) => resolve(b), 'image/png', 1.0)
     );
     if (!pngBlob) throw new Error('PNG encoding failed');
-    triggerDownload(pngBlob, `${fileBaseName}-300dpi.png`);
+    const dpiTag = scale === 3 ? '300dpi' : `${scale}x`;
+    triggerDownload(pngBlob, `${fileBaseName}-${dpiTag}.png`);
   } finally {
     URL.revokeObjectURL(url);
   }

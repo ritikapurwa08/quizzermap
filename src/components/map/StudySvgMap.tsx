@@ -3,12 +3,23 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Maximize2, Minus, Plus } from 'lucide-react';
 import { DISTRICTS_BY_SLUG } from '@/data/districts41';
+import { findNearestDistrictSlug } from '@/data/rajasthan-places';
 import { resolveExternalCallouts } from '@/lib/callout-layout';
+import {
+  buildMergedDistrictStyleMap,
+  extractEditablePaths,
+  extractEditablePins,
+  type ActivePinShape,
+  type UnifiedEditablePath,
+  type UnifiedEditablePin,
+} from '@/lib/editor-merge';
+
+export type { ActivePinShape };
 import {
   MAP_PIXEL_BOUNDS,
   SVG_VIEWBOX,
   buildDirectionalFillPath,
-  buildSmoothRiverPath,
+  buildSmoothSvgPath,
   geoJsonToSvgPathAndBBox,
   projectLngLat,
   unprojectXY,
@@ -16,20 +27,18 @@ import {
   type SvgBBox,
 } from '@/lib/svg-projection';
 import type {
-  CircuitRoute,
-  DistrictIconItem,
-  DistrictIconSymbol,
+  CustomPinOverride,
+  MapStateOverride,
+} from '@/types/editor-overrides';
+import type {
   DistrictSlug,
-  DistrictStyleRule,
   ExternalCallout,
   FillDirection,
   MapShape,
   MapState,
-  RiverFlowPath,
 } from '@/types/map-state';
 
-export type ActivePinShape = Extract<MapShape, { type: 'pin' }>;
-export type StudioToolMode = 'select' | 'add-river' | 'add-circuit' | 'geo-pin';
+export type StudioToolMode = 'select' | 'pin' | 'draw-path';
 
 interface ProjectedDistrict {
   slug: DistrictSlug;
@@ -84,23 +93,29 @@ async function loadProjectedDistricts(): Promise<ProjectedDistrict[]> {
 
 interface StudySvgMapProps {
   activeState: MapState | null;
-  selectedDistrictSlug: string | null;
+  override: MapStateOverride;
+  selectedDistrictSlugs: DistrictSlug[];
   selectedPinId: string | null;
+  selectedPathId: string | null;
   toolMode: StudioToolMode;
   autoAvoidCallouts: boolean;
-  districtOverrides: Record<string, DistrictStyleRule>;
-  extraPins: ActivePinShape[];
-  extraCallouts: ExternalCallout[];
-  extraRivers: RiverFlowPath[];
-  extraCircuits: CircuitRoute[];
-  extraIcons: DistrictIconItem[];
-  draftRiverPoints: [number, number][];
+  draftPathPoints: Array<{ x: number; y: number }>;
   svgRef: React.RefObject<SVGSVGElement | null>;
-  onSelectDistrict: (slug: string | null) => void;
-  onSelectPin: (pin: ActivePinShape | null) => void;
-  onMoveCallout: (id: string, pos: { x: number; y: number }) => void;
-  onMoveDistrictIcon: (id: string, offset: { dx: number; dy: number }) => void;
-  onMapClickCoordinate: (coords: [number, number], districtSlug: DistrictSlug | null) => void;
+  onSelectDistricts: (slugs: DistrictSlug[]) => void;
+  onSelectPin: (pinId: string | null) => void;
+  onSelectPath: (pathId: string | null) => void;
+  onDropPinAtSvg: (
+    x: number,
+    y: number,
+    coords: [number, number],
+    districtSlug: DistrictSlug
+  ) => void;
+  onAddDraftPathPoint: (x: number, y: number) => void;
+  onFinishDraftPath: () => void;
+  onBeginDragGesture: () => void;
+  onDragPinMove: (pin: UnifiedEditablePin, x: number, y: number) => void;
+  onDragCalloutMove: (pin: UnifiedEditablePin, labelPos: { x: number; y: number }) => void;
+  onDragPathWaypoint: (path: UnifiedEditablePath, pointIndex: number, x: number, y: number) => void;
 }
 
 function getOppositeDirection(dir: FillDirection): FillDirection {
@@ -126,143 +141,30 @@ function getOppositeDirection(dir: FillDirection): FillDirection {
   }
 }
 
-function renderDistrictSymbol(symbol: DistrictIconSymbol, color: string) {
-  switch (symbol) {
-    case 'barchan':
-      return (
-        <path
-          d="M-6,4 Q0,-5 6,4 Q0,0 -6,4 Z"
-          fill={color}
-          stroke="#0F172A"
-          strokeWidth={0.7}
-        />
-      );
-    case 'transverse':
-      return (
-        <g stroke={color} strokeWidth={1.8} strokeLinecap="square">
-          <line x1="-6" y1="-3" x2="6" y2="-3" />
-          <line x1="-6" y1="2" x2="6" y2="2" />
-        </g>
-      );
-    case 'longitudinal':
-      return (
-        <g stroke={color} strokeWidth={1.7} strokeLinecap="square">
-          <line x1="-5" y1="5" x2="2" y2="-5" />
-          <line x1="-1" y1="5" x2="6" y2="-5" />
-        </g>
-      );
-    case 'star':
-      return (
-        <polygon
-          points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8"
-          fill={color}
-          stroke="#0F172A"
-          strokeWidth={0.6}
-        />
-      );
-    case 'peak':
-      return (
-        <polygon
-          points="0,-6 5.5,4 -5.5,4"
-          fill={color}
-          stroke="#0F172A"
-          strokeWidth={0.8}
-        />
-      );
-    case 'fort':
-      return (
-        <rect
-          x="-4.5"
-          y="-4.5"
-          width="9"
-          height="9"
-          fill={color}
-          stroke="#0F172A"
-          strokeWidth={0.9}
-        />
-      );
-    case 'temple':
-      return (
-        <polygon
-          points="0,-6 5,0 3,5 -3,5 -5,0"
-          fill={color}
-          stroke="#0F172A"
-          strokeWidth={0.8}
-        />
-      );
-    case 'lake':
-      return (
-        <g>
-          <circle cx="0" cy="0" r="5" fill={color} fillOpacity={0.35} stroke={color} strokeWidth={1.3} />
-          <circle cx="0" cy="0" r="2" fill={color} />
-        </g>
-      );
-    case 'dam':
-      return (
-        <path
-          d="M-6,4 L-4,-4 L4,-4 L6,4 Z"
-          fill={color}
-          stroke="#0F172A"
-          strokeWidth={0.8}
-        />
-      );
-    case 'mineral':
-      return (
-        <polygon
-          points="0,-5.5 5,-2.5 5,2.5 0,5.5 -5,2.5 -5,-2.5"
-          fill={color}
-          stroke="#0F172A"
-          strokeWidth={0.8}
-        />
-      );
-    case 'crop':
-      return (
-        <g stroke={color} strokeWidth={1.4} fill="none">
-          <line x1="0" y1="6" x2="0" y2="-5" />
-          <path d="M0,1 L-4,-2 M0,-2 L4,-5 M0,3 L4,0" />
-        </g>
-      );
-    default:
-      return <circle cx="0" cy="0" r="3.5" fill={color} stroke="#0F172A" strokeWidth={0.7} />;
-  }
-}
-
-function isNearAnchor(a: [number, number], b: [number, number], thresholdDeg = 0.08): boolean {
-  return Math.abs(a[0] - b[0]) < thresholdDeg && Math.abs(a[1] - b[1]) < thresholdDeg;
-}
-
 export default function StudySvgMap({
   activeState,
-  selectedDistrictSlug,
+  override,
+  selectedDistrictSlugs,
   selectedPinId,
+  selectedPathId,
   toolMode,
   autoAvoidCallouts,
-  districtOverrides,
-  extraPins,
-  extraCallouts,
-  extraRivers,
-  extraCircuits,
-  extraIcons,
-  draftRiverPoints,
+  draftPathPoints,
   svgRef,
-  onSelectDistrict,
+  onSelectDistricts,
   onSelectPin,
-  onMoveCallout,
-  onMoveDistrictIcon,
-  onMapClickCoordinate,
+  onSelectPath,
+  onDropPinAtSvg,
+  onAddDraftPathPoint,
+  onFinishDraftPath,
+  onBeginDragGesture,
+  onDragPinMove,
+  onDragCalloutMove,
+  onDragPathWaypoint,
 }: StudySvgMapProps) {
   const [districts, setDistricts] = useState<ProjectedDistrict[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
-  const [labelOverride, setLabelOverride] = useState<{ stateId: string; visible: boolean } | null>(
-    null
-  );
-
-  const activeStateId = activeState?.id ?? '';
-  const showLabels =
-    labelOverride?.stateId === activeStateId
-      ? labelOverride.visible
-      : (activeState?.showDistrictLabels ?? true);
 
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -270,10 +172,16 @@ export default function StudySvgMap({
   const panOriginRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
 
   const [dragTarget, setDragTarget] = useState<
-    | { kind: 'callout'; id: string }
-    | { kind: 'icon'; id: string; baseX: number; baseY: number }
+    | { kind: 'callout'; item: UnifiedEditablePin }
+    | { kind: 'pin'; item: UnifiedEditablePin }
+    | { kind: 'waypoint'; path: UnifiedEditablePath; index: number }
     | null
   >(null);
+  const dragStartedMutationRef = useRef(false);
+
+  const { typography, canvasPadding, legendPosition } = override;
+  const showLabels = typography.showDistrictNames;
+  const showBorders = typography.showDistrictBorders ?? true;
 
   useEffect(() => {
     let active = true;
@@ -289,211 +197,85 @@ export default function StudySvgMap({
     };
   }, []);
 
-  const styleBySlug = useMemo(() => {
-    const map = new Map<DistrictSlug, DistrictStyleRule>();
+  const styleBySlug = useMemo(
+    () => buildMergedDistrictStyleMap(activeState, override),
+    [activeState, override]
+  );
 
-    for (const group of activeState?.districtGroups ?? []) {
-      for (const slug of group.districts) {
-        if (!map.has(slug)) {
-          map.set(slug, {
-            slug,
-            color: group.color,
-            secondaryColor: group.secondaryColor,
-            fillPercent: group.fillPercent ?? 100,
-            direction: group.direction ?? 'full',
-            pattern: group.pattern ?? 'solid',
-            fillOpacity: group.fillOpacity ?? 0.72,
-            strokeColor: group.strokeColor,
-          });
-        }
-      }
-    }
+  const editablePaths = useMemo(
+    () => extractEditablePaths(activeState, override),
+    [activeState, override]
+  );
 
-    for (const rule of activeState?.districtOverrides ?? []) {
-      map.set(rule.slug, rule);
-    }
+  const editablePins = useMemo(
+    () => extractEditablePins(activeState, override, editablePaths),
+    [activeState, override, editablePaths]
+  );
 
-    Object.entries(districtOverrides).forEach(([slug, rule]) => {
-      map.set(slug as DistrictSlug, rule);
-    });
-
+  const pinById = useMemo(() => {
+    const map = new Map<string, UnifiedEditablePin>();
+    for (const p of editablePins) map.set(p.id, p);
     return map;
-  }, [activeState?.districtGroups, activeState?.districtOverrides, districtOverrides]);
+  }, [editablePins]);
 
-  const districtsBySlug = useMemo(() => {
-    const m = new Map<DistrictSlug, ProjectedDistrict>();
-    districts.forEach((d) => m.set(d.slug, d));
-    return m;
-  }, [districts]);
+  // Dynamic outer padding calculation around the 1480px SVG core coordinate system
+  const deltaLeft = canvasPadding.left - 40;
+  const deltaRight = canvasPadding.right - 40;
+  const deltaTop = canvasPadding.top - 24;
+  const deltaBottom = canvasPadding.bottom - 24;
 
-  const allPins = useMemo(() => {
-    const statePins = (activeState?.shapes ?? []).filter(
-      (s): s is ActivePinShape => s.type === 'pin'
-    );
-    return [...statePins, ...extraPins];
-  }, [activeState?.shapes, extraPins]);
+  const vbMinX = -deltaLeft;
+  const vbMinY = -deltaTop;
+  const totalCanvasWidth = Math.max(1080, SVG_VIEWBOX.width + deltaLeft + deltaRight);
 
-  const allRivers = useMemo(
-    () => [...(activeState?.rivers ?? []), ...extraRivers],
-    [activeState?.rivers, extraRivers]
-  );
-
-  const allCircuits = useMemo(
-    () => [...(activeState?.circuits ?? []), ...extraCircuits],
-    [activeState?.circuits, extraCircuits]
-  );
-
-  const allDistrictIcons = useMemo(
-    () => [...(activeState?.districtIcons ?? []), ...extraIcons],
-    [activeState?.districtIcons, extraIcons]
-  );
-
-  // GLOBAL RULE: Route 100% of pins, river origins, internal labels, circuit stops & line badges
-  // into External Smart Elbow Callouts so ZERO inline boxes overlap district names inside the map.
-  const allExternalCallouts = useMemo(() => {
-    const list: ExternalCallout[] = [
-      ...(activeState?.externalCallouts ?? []),
-      ...extraCallouts,
-    ];
-
-    const hasNearby = (coords: [number, number]) =>
-      list.some((existing) => isNearAnchor(existing.anchor, coords));
-
-    // 1. Promote every internal Pin to an External Callout
-    for (const pin of allPins) {
-      if (hasNearby(pin.coordinates)) continue;
-      list.push({
-        id: `auto-pin-${pin.id}`,
-        anchor: pin.coordinates,
-        labelHi: pin.labelHindi || pin.label,
-        labelEn: pin.labelHindi && pin.label !== pin.labelHindi ? pin.label : undefined,
-        color: pin.color,
-        side: 'auto',
-      });
-    }
-
-    // 2. Promote every River Origin (where !hideOriginBadge) to an External Callout
-    for (const river of allRivers) {
-      if (river.hideOriginBadge || hasNearby(river.origin)) continue;
-      list.push({
-        id: `auto-river-${river.id}`,
-        anchor: river.origin,
-        labelHi: river.originLabel ?? `उद्गम: ${river.nameHindi}`,
-        labelEn: river.name !== river.nameHindi ? river.name : undefined,
-        color: river.color,
-        side: 'auto',
-      });
-    }
-
-    // 3. Promote every state.labels annotation to an External Callout
-    for (const lbl of activeState?.labels ?? []) {
-      if (hasNearby(lbl.coordinates)) continue;
-      list.push({
-        id: `auto-lbl-${lbl.id}`,
-        anchor: lbl.coordinates,
-        labelHi: lbl.text,
-        labelEn: lbl.subtext,
-        color: lbl.color ?? '#334155',
-        side: 'auto',
-      });
-    }
-
-    // 4. Promote labeled curves (Isobars, Isotherms, Isohyets) to External Callouts at outer endpoint
-    for (const shape of activeState?.shapes ?? []) {
-      if (shape.type === 'line' && shape.showLabelBadge && shape.label && shape.coordinates.length > 0) {
-        const first = shape.coordinates[0];
-        const last = shape.coordinates[shape.coordinates.length - 1];
-        const anchor =
-          shape.labelAt === 'end'
-            ? last
-            : shape.labelAt === 'start'
-              ? first
-              : first[0] <= 73.5
-                ? first
-                : last;
-        if (hasNearby(anchor)) continue;
-        list.push({
-          id: `auto-line-${shape.id}`,
-          anchor,
-          labelHi: shape.label,
-          color: shape.color,
-          side: 'auto',
-        });
-      }
-    }
-
-    // 5. Promote Circuit Stops to External Callouts
-    for (const circuit of allCircuits) {
-      circuit.stops.forEach((stop, idx) => {
-        if (hasNearby(stop.coordinates)) return;
-        list.push({
-          id: `auto-stop-${circuit.id}-${stop.id}`,
-          anchor: stop.coordinates,
-          labelHi: `${idx + 1}. ${stop.label}`,
-          labelEn: circuit.name,
-          color: circuit.color,
-          side: 'auto',
-        });
-      });
-    }
-
-    return resolveExternalCallouts(list, autoAvoidCallouts, 748);
-  }, [
-    activeState?.externalCallouts,
-    activeState?.labels,
-    activeState?.shapes,
-    extraCallouts,
-    allPins,
-    allRivers,
-    allCircuits,
-    autoAvoidCallouts,
-  ]);
-
-  const positionedIcons = useMemo(() => {
-    const byDistrict = new Map<DistrictSlug, DistrictIconItem[]>();
-    for (const ic of allDistrictIcons) {
-      const list = byDistrict.get(ic.districtSlug) ?? [];
-      list.push(ic);
-      byDistrict.set(ic.districtSlug, list);
-    }
-
-    const out: Array<{
-      item: DistrictIconItem;
-      x: number;
-      y: number;
-      baseX: number;
-      baseY: number;
-    }> = [];
-
-    byDistrict.forEach((items, slug) => {
-      const dist = districtsBySlug.get(slug);
-      if (!dist) return;
-      const baseX = dist.labelPoint.x;
-      const baseY = dist.labelPoint.y;
-      const cols = items.length <= 2 ? items.length : 2;
-      const spacing = 16;
-
-      items.forEach((item, idx) => {
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-        const totalRows = Math.ceil(items.length / cols);
-        const gridDx = (col - (cols - 1) / 2) * spacing;
-        const gridDy = (row - (totalRows - 1) / 2) * spacing + 11;
-
-        const dx = item.offset ? item.offset.dx : gridDx;
-        const dy = item.offset ? item.offset.dy : gridDy;
-        out.push({
-          item,
-          x: baseX + dx,
-          y: baseY + dy,
-          baseX,
-          baseY,
-        });
-      });
+  const resolvedCallouts = useMemo(() => {
+    const extList: ExternalCallout[] = editablePins.map((item) => {
+      const p: CustomPinOverride = item.data;
+      return {
+        id: item.id,
+        anchor: item.geoCoords ?? unprojectXY(p.x, p.y),
+        svgAnchor: { x: p.x, y: p.y },
+        labelHi: p.title,
+        labelEn: p.subtitle,
+        color: p.color,
+        side: p.side,
+        labelPos:
+          typeof p.labelX === 'number' && typeof p.labelY === 'number'
+            ? { x: p.labelX, y: p.labelY }
+            : undefined,
+        lineStyle: p.lineStyle ?? 'elbow',
+      };
     });
 
-    return out;
-  }, [allDistrictIcons, districtsBySlug]);
+    const leftLimit = 336;
+    const rightStart = 1144;
+    const leftOuterEdge = vbMinX + 14;
+    const rightOuterEdge = vbMinX + totalCanvasWidth - 14;
+
+    return resolveExternalCallouts(extList, {
+      autoAvoid: autoAvoidCallouts,
+      maxAllowedBottom: 750 + Math.max(0, deltaBottom),
+      calloutTitleSize: typography.calloutTitleSize,
+      calloutSubtitleSize: typography.calloutSubtitleSize,
+      calloutMaxWidth: typography.calloutMaxWidth,
+      leftMarginLimit: leftLimit,
+      rightMarginStart: rightStart,
+      leftColumnCenter: (leftOuterEdge + leftLimit) / 2,
+      rightColumnCenter: (rightStart + rightOuterEdge) / 2,
+      totalCanvasWidth: vbMinX + totalCanvasWidth,
+      topMargin: Math.max(40, 66 - deltaTop),
+    });
+  }, [
+    editablePins,
+    autoAvoidCallouts,
+    deltaBottom,
+    deltaTop,
+    typography.calloutTitleSize,
+    typography.calloutSubtitleSize,
+    typography.calloutMaxWidth,
+    vbMinX,
+    totalCanvasWidth,
+  ]);
 
   const clientToSvgCoords = (clientX: number, clientY: number): { x: number; y: number } | null => {
     const svg = svgRef.current;
@@ -508,16 +290,35 @@ export default function StudySvgMap({
   };
 
   const handleSvgPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (e.button === 1 || (e.button === 0 && e.shiftKey)) {
+    // Middle-click or Alt+Click pans cleanly without breaking Shift+Click district multi-select
+    if (e.button === 1 || (e.button === 0 && e.altKey)) {
       setIsPanning(true);
       panOriginRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
       return;
     }
-    if (toolMode !== 'select' && e.button === 0) {
-      const pt = clientToSvgCoords(e.clientX, e.clientY);
-      if (!pt) return;
+
+    if (e.button !== 0) return;
+
+    const pt = clientToSvgCoords(e.clientX, e.clientY);
+    if (!pt) return;
+
+    if (toolMode === 'pin') {
       const coords = unprojectXY(pt.x, pt.y);
-      onMapClickCoordinate(coords, (hoveredSlug as DistrictSlug | null) ?? null);
+      const nearestSlug = (hoveredSlug as DistrictSlug | null) ?? findNearestDistrictSlug(coords);
+      onDropPinAtSvg(Number(pt.x.toFixed(1)), Number(pt.y.toFixed(1)), coords, nearestSlug);
+      return;
+    }
+
+    if (toolMode === 'draw-path') {
+      onAddDraftPathPoint(Number(pt.x.toFixed(1)), Number(pt.y.toFixed(1)));
+      return;
+    }
+  };
+
+  const handleSvgDoubleClick = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (toolMode === 'draw-path' && draftPathPoints.length >= 2) {
+      e.preventDefault();
+      onFinishDraftPath();
     }
   };
 
@@ -533,22 +334,29 @@ export default function StudySvgMap({
     const pt = clientToSvgCoords(e.clientX, e.clientY);
     if (!pt) return;
 
+    if (!dragStartedMutationRef.current) {
+      dragStartedMutationRef.current = true;
+      onBeginDragGesture();
+    }
+
+    const clampedX = Math.round(
+      Math.min(Math.max(pt.x, vbMinX + 24), vbMinX + totalCanvasWidth - 24)
+    );
+    const clampedY = Math.round(Math.max(pt.y, vbMinY + 24));
+
     if (dragTarget.kind === 'callout') {
-      onMoveCallout(dragTarget.id, {
-        x: Math.round(Math.min(Math.max(pt.x, 90), SVG_VIEWBOX.width - 90)),
-        y: Math.round(Math.min(Math.max(pt.y, 45), SVG_VIEWBOX.height - 45)),
-      });
-    } else if (dragTarget.kind === 'icon') {
-      onMoveDistrictIcon(dragTarget.id, {
-        dx: Math.round(pt.x - dragTarget.baseX),
-        dy: Math.round(pt.y - dragTarget.baseY),
-      });
+      onDragCalloutMove(dragTarget.item, { x: clampedX, y: clampedY });
+    } else if (dragTarget.kind === 'pin') {
+      onDragPinMove(dragTarget.item, clampedX, clampedY);
+    } else if (dragTarget.kind === 'waypoint') {
+      onDragPathWaypoint(dragTarget.path, dragTarget.index, clampedX, clampedY);
     }
   };
 
   const handleSvgPointerUp = () => {
     setIsPanning(false);
     setDragTarget(null);
+    dragStartedMutationRef.current = false;
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
@@ -568,28 +376,58 @@ export default function StudySvgMap({
   const legendItems = activeState?.legend ?? [];
   const hasRichLegend = legendItems.some((l) => Boolean(l.meta));
 
-  // Position Legend cleanly below Rajasthan map + any sea-distance arrows + callouts so it NEVER clips
-  const legendBoxWidth = hasRichLegend ? 720 : 680;
-  const legendCols = hasRichLegend ? 1 : legendItems.length > 3 ? 2 : 1;
+  // Legend sizing and position
+  const isTopLegend = legendPosition === 'top-left' || legendPosition === 'top-right';
+  const legendCols = isTopLegend ? 1 : hasRichLegend ? 1 : legendItems.length > 3 ? 2 : 1;
+  const legendBoxWidth = isTopLegend ? 306 : hasRichLegend ? 720 : 660;
+  const legendRowHeight = Math.max(17, Math.round(typography.legendFontSize * (hasRichLegend ? 2.7 : 1.9)));
   const legendRows = Math.ceil(legendItems.length / legendCols);
-  const legendRowHeight = hasRichLegend ? 28 : 19;
   const legendBoxHeight = legendRows * legendRowHeight + 30;
-  const maxCalloutBottom = allExternalCallouts.reduce(
+
+  const maxCalloutBottom = resolvedCallouts.reduce(
     (max, item) => Math.max(max, item.boxY + item.boxHeight),
     MAP_PIXEL_BOUNDS.bottom
   );
   const hasDistanceArrows = (activeState?.distanceArrows?.length ?? 0) > 0;
-  const legendY = Math.max(
+  const bottomLegendY = Math.max(
     MAP_PIXEL_BOUNDS.bottom + (hasDistanceArrows ? 92 : 28),
     maxCalloutBottom + 16
   );
-  const legendX = (SVG_VIEWBOX.width - legendBoxWidth) / 2;
-  const effectiveSvgHeight = Math.max(SVG_VIEWBOX.height, legendY + legendBoxHeight + 18);
 
-  const draftRiverSvg = useMemo(() => {
-    if (draftRiverPoints.length < 2) return null;
-    return buildSmoothRiverPath(draftRiverPoints);
-  }, [draftRiverPoints]);
+  let legendX = (SVG_VIEWBOX.width - legendBoxWidth) / 2;
+  let legendY = bottomLegendY;
+  if (legendPosition === 'bottom-left') {
+    legendX = Math.max(vbMinX + 20, MAP_PIXEL_BOUNDS.left - 30);
+  } else if (legendPosition === 'bottom-right') {
+    legendX = Math.min(
+      vbMinX + totalCanvasWidth - legendBoxWidth - 20,
+      MAP_PIXEL_BOUNDS.right - legendBoxWidth + 30
+    );
+  } else if (legendPosition === 'top-left') {
+    legendX = vbMinX + 16;
+    legendY = vbMinY + 18;
+  } else if (legendPosition === 'top-right') {
+    legendX = vbMinX + totalCanvasWidth - legendBoxWidth - 16;
+    legendY = vbMinY + 18;
+  }
+
+  const contentBottom =
+    legendPosition === 'hidden' || isTopLegend || legendItems.length === 0
+      ? maxCalloutBottom + 24
+      : legendY + legendBoxHeight + 18;
+  const effectiveSvgHeight = Math.max(
+    SVG_VIEWBOX.height + deltaTop + deltaBottom,
+    contentBottom - vbMinY + deltaBottom
+  );
+
+  const draftPathSvg = useMemo(() => {
+    if (draftPathPoints.length < 2) return null;
+    return buildSmoothSvgPath(draftPathPoints, true);
+  }, [draftPathPoints]);
+
+  const calloutTitleSize = typography.calloutTitleSize;
+  const calloutSubSize = typography.calloutSubtitleSize;
+  const calloutLineH = Math.max(11, Math.round(Math.max(calloutTitleSize, calloutSubSize) * 1.32));
 
   return (
     <div
@@ -620,31 +458,19 @@ export default function StudySvgMap({
             setZoom(1);
             setPan({ x: 0, y: 0 });
           }}
-          title="Reset View"
-          className="p-2 text-slate-700 hover:bg-slate-100 border-b border-slate-200"
+          title="Reset Viewport"
+          className="p-2 text-slate-700 hover:bg-slate-100"
         >
           <Maximize2 className="w-4 h-4" />
         </button>
-        <button
-          type="button"
-          onClick={() => setLabelOverride({ stateId: activeStateId, visible: !showLabels })}
-          title={showLabels ? 'Hide District Names' : 'Show District Names'}
-          className={`px-2 py-1.5 text-[10px] font-mono font-bold ${
-            showLabels ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          LBL
-        </button>
       </div>
 
-      {/* Mode Banner when Drawing/Pinning */}
+      {/* Mode Banner */}
       {toolMode !== 'select' && (
         <div className="absolute top-3 left-3 z-20 bg-amber-50 border border-amber-500 px-3 py-1.5 text-xs font-semibold text-amber-950">
-          {toolMode === 'add-river' &&
-            'River Flow Tool: Click map to set Origin (उद्गम) then river waypoints.'}
-          {toolMode === 'add-circuit' &&
-            'Circuit Builder: Click stops on the map to number 1 → 2 → 3...'}
-          {toolMode === 'geo-pin' && 'Geo-Pin Mode: Click anywhere on the map to place a pin.'}
+          {toolMode === 'pin' && 'Add Pin Mode: Click anywhere on the map to drop a pin + external callout.'}
+          {toolMode === 'draw-path' &&
+            `Draw Path Mode: Click to place waypoints (${draftPathPoints.length} placed). Double-click or press Enter to finish.`}
         </div>
       )}
 
@@ -666,9 +492,10 @@ export default function StudySvgMap({
       >
         <svg
           ref={svgRef}
-          viewBox={`0 0 ${SVG_VIEWBOX.width} ${effectiveSvgHeight}`}
+          viewBox={`${vbMinX} ${vbMinY} ${totalCanvasWidth} ${effectiveSvgHeight}`}
           className="w-full h-full max-h-full max-w-full bg-white"
           style={{
+            fontFamily: typography.fontFamily,
             cursor:
               dragTarget || isPanning
                 ? 'grabbing'
@@ -677,6 +504,7 @@ export default function StudySvgMap({
                   : 'default',
           }}
           onPointerDown={handleSvgPointerDown}
+          onDoubleClick={handleSvgDoubleClick}
           onPointerMove={handleSvgPointerMove}
           onPointerUp={handleSvgPointerUp}
           onPointerLeave={handleSvgPointerUp}
@@ -702,7 +530,7 @@ export default function StudySvgMap({
                   patternUnits="userSpaceOnUse"
                   patternTransform="rotate(45)"
                 >
-                  <rect width="9" height="9" fill={bg} fillOpacity={rule.fillOpacity ?? 0.72} />
+                  <rect width="9" height="9" fill={bg} fillOpacity={rule.fillOpacity ?? 0.74} />
                   <line x1="0" y1="0" x2="0" y2="9" stroke={stripe} strokeWidth="3.2" />
                   {rule.pattern === 'cross-hatch' && (
                     <line x1="0" y1="0" x2="9" y2="0" stroke={stripe} strokeWidth="2.5" />
@@ -728,11 +556,25 @@ export default function StudySvgMap({
           {/* 1. Diagram Title Header */}
           {activeState && (
             <g data-export-layer="true" transform={`translate(${MAP_PIXEL_BOUNDS.left}, 28)`}>
-              <rect x={0} y={-15} width={4} height={30} fill="#D97706" />
-              <text x={12} y={-1} fontSize="14.5" fontWeight="800" fill="#0F172A">
+              <rect x={0} y={-15} width={4} height={Math.max(28, typography.titleFontSize + 15)} fill="#D97706" />
+              <text
+                x={12}
+                y={0}
+                fontFamily={typography.fontFamily}
+                fontSize={typography.titleFontSize}
+                fontWeight="800"
+                fill="#0F172A"
+              >
                 {activeState.titleHindi}
               </text>
-              <text x={12} y={13} fontSize="10" fontWeight="600" fill="#475569">
+              <text
+                x={12}
+                y={Math.round(typography.titleFontSize * 0.95) + 2}
+                fontFamily={typography.fontFamily}
+                fontSize={Math.max(8.5, typography.titleFontSize - 5)}
+                fontWeight="600"
+                fill="#475569"
+              >
                 {activeState.title}
                 {activeState.subtitle ? ` — ${activeState.subtitle}` : ''}
               </text>
@@ -743,11 +585,13 @@ export default function StudySvgMap({
           <g data-export-layer="true" id="rajasthan-41-districts">
             {districts.map((d) => {
               const rule = styleBySlug.get(d.slug);
-              const isSelected = selectedDistrictSlug === d.slug;
+              const isSelected = selectedDistrictSlugs.includes(d.slug);
               const isHovered = hoveredSlug === d.slug;
 
               const baseFill = dimOthers ? '#F8FAFC' : '#FFFFFF';
-              const borderStroke = rule?.strokeColor ?? (dimOthers ? '#CBD5E1' : '#64748B');
+              const borderStroke = showBorders
+                ? (rule?.strokeColor ?? (dimOthers ? '#CBD5E1' : '#64748B'))
+                : 'none';
 
               let fillPaint = rule?.color ?? baseFill;
               if (rule && (rule.pattern === 'diagonal-hatch' || rule.pattern === 'cross-hatch')) {
@@ -766,7 +610,16 @@ export default function StudySvgMap({
                   onClick={(ev) => {
                     if (toolMode !== 'select') return;
                     ev.stopPropagation();
-                    onSelectDistrict(selectedDistrictSlug === d.slug ? null : d.slug);
+                    if (ev.shiftKey) {
+                      const next = isSelected
+                        ? selectedDistrictSlugs.filter((s) => s !== d.slug)
+                        : [...selectedDistrictSlugs, d.slug];
+                      onSelectDistricts(next);
+                    } else {
+                      onSelectDistricts(
+                        isSelected && selectedDistrictSlugs.length === 1 ? [] : [d.slug]
+                      );
+                    }
                   }}
                   style={{ cursor: toolMode === 'select' ? 'pointer' : 'crosshair' }}
                 >
@@ -782,7 +635,7 @@ export default function StudySvgMap({
                             getOppositeDirection(direction === 'full' ? 'nw' : direction)
                           )}
                           fill={rule.secondaryColor}
-                          fillOpacity={rule.fillOpacity ?? 0.72}
+                          fillOpacity={rule.fillOpacity ?? 0.74}
                         />
                       )}
                       <path
@@ -795,7 +648,7 @@ export default function StudySvgMap({
                         fillOpacity={
                           rule.pattern === 'diagonal-hatch' || rule.pattern === 'cross-hatch'
                             ? 1
-                            : (rule.fillOpacity ?? 0.72)
+                            : (rule.fillOpacity ?? 0.74)
                         }
                       />
                     </g>
@@ -806,7 +659,7 @@ export default function StudySvgMap({
                     fillRule="evenodd"
                     fill={isHovered && toolMode === 'select' ? 'rgba(15,23,42,0.06)' : 'none'}
                     stroke={borderStroke}
-                    strokeWidth={rule ? 1.1 : 0.85}
+                    strokeWidth={showBorders ? (rule ? 1.1 : 0.85) : 0}
                     strokeLinejoin="round"
                   />
 
@@ -856,21 +709,13 @@ export default function StudySvgMap({
               })}
           </g>
 
-          {/* 4. Custom State Lines (Zero inline text boxes) */}
+          {/* 4. Custom State Lines (Isobars/Tropic/Faults - Zero inline boxes) */}
           <g data-export-layer="true" id="state-lines">
             {(activeState?.shapes ?? [])
               .filter((s): s is Extract<MapShape, { type: 'line' }> => s.type === 'line')
               .map((line) => {
-                const smoothRes = line.smooth ? buildSmoothRiverPath(line.coordinates) : null;
-                const d = smoothRes
-                  ? smoothRes.d
-                  : line.coordinates
-                      .map((pt, idx) => {
-                        const p = projectLngLat(pt);
-                        return `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(2)},${p.y.toFixed(2)}`;
-                      })
-                      .join(' ');
-
+                const pts = line.coordinates.map(projectLngLat);
+                const { d } = buildSmoothSvgPath(pts, Boolean(line.smooth));
                 return (
                   <g key={line.id} pointerEvents="none">
                     {line.glow && (
@@ -897,102 +742,82 @@ export default function StudySvgMap({
               })}
           </g>
 
-          {/* 5. River Flow & Monsoon Currents (Origin dot + Bezier + Arrows ONLY — zero inline boxes) */}
-          <g data-export-layer="true" id="river-flows">
-            {allRivers.map((river) => {
-              const coords = [river.origin, ...river.waypoints];
-              const { d, arrows } = buildSmoothRiverPath(coords);
-              const originPt = projectLngLat(river.origin);
+          {/* 5. Editable Rivers, Circuits, Faults, Isobars & Arrows (Base + User Paths) */}
+          <g data-export-layer="true" id="editable-paths">
+            {editablePaths.map((entry) => {
+              const p = entry.data;
+              const isSelected = entry.id === selectedPathId;
+              const { d, arrows } = buildSmoothSvgPath(p.points, p.smoothCurve ?? true);
+              const originPt = p.points[0];
+              const lastPt = p.points[p.points.length - 1];
+              const prevLastPt = p.points[p.points.length - 2];
 
               return (
-                <g key={river.id} pointerEvents="none">
+                <g
+                  key={entry.id}
+                  style={{ cursor: toolMode === 'select' ? 'pointer' : undefined }}
+                  onClick={(ev) => {
+                    if (toolMode !== 'select') return;
+                    ev.stopPropagation();
+                    onSelectPath(entry.id);
+                  }}
+                >
+                  {/* Transparent hit target so thin curves are easy to click */}
+                  <path d={d} fill="none" stroke="transparent" strokeWidth={12} />
+
                   <path
                     d={d}
                     fill="none"
-                    stroke={river.color}
-                    strokeWidth={river.width ?? 3}
+                    stroke={p.color}
+                    strokeWidth={isSelected ? p.strokeWidth + 1.2 : p.strokeWidth}
+                    strokeDasharray={p.dashed ? '6 4' : undefined}
                     strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
-                  {arrows.map((a, idx) => (
+
+                  {p.showFlowArrows &&
+                    arrows.map((a, idx) => (
+                      <polygon
+                        key={idx}
+                        points="-5,-4 6,0 -5,4"
+                        fill={p.color}
+                        stroke="#FFFFFF"
+                        strokeWidth={0.8}
+                        transform={`translate(${a.x.toFixed(1)}, ${a.y.toFixed(1)}) rotate(${a.angleDeg.toFixed(1)})`}
+                      />
+                    ))}
+
+                  {p.type === 'arrow' && lastPt && prevLastPt && (
                     <polygon
-                      key={idx}
-                      points="-5,-4 6,0 -5,4"
-                      fill={river.color}
-                      stroke="#FFFFFF"
-                      strokeWidth={0.8}
-                      transform={`translate(${a.x.toFixed(1)}, ${a.y.toFixed(1)}) rotate(${a.angleDeg.toFixed(1)})`}
-                    />
-                  ))}
-                  <circle
-                    cx={originPt.x}
-                    cy={originPt.y}
-                    r={5}
-                    fill="#FFFFFF"
-                    stroke={river.color}
-                    strokeWidth={2}
-                  />
-                  <circle cx={originPt.x} cy={originPt.y} r={2.2} fill={river.color} />
-                </g>
-              );
-            })}
-
-            {draftRiverPoints.length > 0 && (
-              <g data-no-export="true">
-                {draftRiverSvg && (
-                  <path
-                    d={draftRiverSvg.d}
-                    fill="none"
-                    stroke="#0284C7"
-                    strokeWidth={2.8}
-                    strokeDasharray="4 3"
-                  />
-                )}
-                {draftRiverPoints.map((pt, i) => {
-                  const p = projectLngLat(pt);
-                  return (
-                    <circle
-                      key={i}
-                      cx={p.x}
-                      cy={p.y}
-                      r={i === 0 ? 5.5 : 3.5}
-                      fill={i === 0 ? '#0284C7' : '#38BDF8'}
-                      stroke="#FFFFFF"
-                      strokeWidth={1.5}
-                    />
-                  );
-                })}
-              </g>
-            )}
-          </g>
-
-          {/* 6. Circuit Builder Routes (Lines + Numbered Badges ONLY — zero inline text boxes) */}
-          <g data-export-layer="true" id="circuit-routes">
-            {allCircuits.map((circuit) => {
-              const pts = circuit.stops.map((s) => projectLngLat(s.coordinates));
-              const pathD = pts
-                .map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-                .join(' ');
-              return (
-                <g key={circuit.id} pointerEvents="none">
-                  {pts.length >= 2 && (
-                    <path
-                      d={pathD}
-                      fill="none"
-                      stroke={circuit.color}
-                      strokeWidth={2.4}
-                      strokeDasharray={circuit.dashed !== false ? '6 4' : undefined}
+                      points="-7,-4.5 2,0 -7,4.5"
+                      fill={p.color}
+                      transform={`translate(${lastPt.x.toFixed(1)}, ${lastPt.y.toFixed(1)}) rotate(${((Math.atan2(lastPt.y - prevLastPt.y, lastPt.x - prevLastPt.x) * 180) / Math.PI).toFixed(1)})`}
                     />
                   )}
-                  {circuit.stops.map((stop, idx) => {
-                    const p = pts[idx];
-                    return (
-                      <g key={stop.id} transform={`translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`}>
+
+                  {p.showOriginDot && originPt && (
+                    <g pointerEvents="none">
+                      <circle
+                        cx={originPt.x}
+                        cy={originPt.y}
+                        r={5}
+                        fill="#FFFFFF"
+                        stroke={p.color}
+                        strokeWidth={2}
+                      />
+                      <circle cx={originPt.x} cy={originPt.y} r={2.2} fill={p.color} />
+                    </g>
+                  )}
+
+                  {p.type === 'circuit' &&
+                    p.points.map((pt, idx) => (
+                      <g key={idx} transform={`translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`}>
                         <rect
                           x={-7}
                           y={-7}
                           width={14}
                           height={14}
-                          fill={circuit.color}
+                          fill={p.color}
                           stroke="#FFFFFF"
                           strokeWidth={1.3}
                         />
@@ -1007,18 +832,67 @@ export default function StudySvgMap({
                           {idx + 1}
                         </text>
                       </g>
-                    );
-                  })}
+                    ))}
+
+                  {/* Interactive draggable waypoint handles when this path is selected */}
+                  {isSelected &&
+                    p.points.map((pt, idx) => (
+                      <circle
+                        key={`wp-${idx}`}
+                        data-no-export="true"
+                        cx={pt.x}
+                        cy={pt.y}
+                        r={5}
+                        fill="#FFFFFF"
+                        stroke="#0F172A"
+                        strokeWidth={2}
+                        style={{ cursor: 'grab' }}
+                        onPointerDown={(ev) => {
+                          ev.stopPropagation();
+                          dragStartedMutationRef.current = false;
+                          setDragTarget({ kind: 'waypoint', path: entry, index: idx });
+                        }}
+                      />
+                    ))}
                 </g>
               );
             })}
+
+            {/* Active Draft Path in Draw Mode */}
+            {draftPathPoints.length > 0 && (
+              <g data-no-export="true" pointerEvents="none">
+                {draftPathSvg && (
+                  <path
+                    d={draftPathSvg.d}
+                    fill="none"
+                    stroke="#0284C7"
+                    strokeWidth={2.8}
+                    strokeDasharray="4 3"
+                  />
+                )}
+                {draftPathPoints.map((pt, i) => (
+                  <circle
+                    key={i}
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={i === 0 ? 5.5 : 3.8}
+                    fill={i === 0 ? '#0284C7' : '#38BDF8'}
+                    stroke="#FFFFFF"
+                    strokeWidth={1.5}
+                  />
+                ))}
+              </g>
+            )}
           </g>
 
-          {/* 7. Subtle Leader Lines (Layered BEHIND District Names so names stay 100% legible) */}
+          {/* 6. Subtle Leader Lines (Layered BEHIND District Names so names stay legible) */}
           <g data-export-layer="true" id="external-leader-lines" pointerEvents="none">
-            {allExternalCallouts.map((item) => {
+            {resolvedCallouts.map((item) => {
               const strokeCol = item.callout.color || '#334155';
-              const pathD = `M${item.anchorX.toFixed(1)},${item.anchorY.toFixed(1)} L${item.elbowX.toFixed(1)},${item.elbowY.toFixed(1)} L${item.lineEndX.toFixed(1)},${item.lineEndY.toFixed(1)}`;
+              const pathD =
+                item.lineStyle === 'straight'
+                  ? `M${item.anchorX.toFixed(1)},${item.anchorY.toFixed(1)} L${item.lineEndX.toFixed(1)},${item.lineEndY.toFixed(1)}`
+                  : `M${item.anchorX.toFixed(1)},${item.anchorY.toFixed(1)} L${item.elbowX.toFixed(1)},${item.elbowY.toFixed(1)} L${item.lineEndX.toFixed(1)},${item.lineEndY.toFixed(1)}`;
               const arrowRot = item.side === 'left' ? 180 : 0;
 
               return (
@@ -1027,8 +901,8 @@ export default function StudySvgMap({
                     d={pathD}
                     fill="none"
                     stroke={strokeCol}
-                    strokeOpacity={0.48}
-                    strokeWidth={1.15}
+                    strokeOpacity={0.5}
+                    strokeWidth={1.2}
                   />
                   <circle
                     cx={item.anchorX}
@@ -1041,7 +915,7 @@ export default function StudySvgMap({
                   <polygon
                     points="-5,-2.5 0,0 -5,2.5"
                     fill={strokeCol}
-                    fillOpacity={0.78}
+                    fillOpacity={0.8}
                     transform={`translate(${item.lineEndX.toFixed(1)}, ${item.lineEndY.toFixed(1)}) rotate(${arrowRot})`}
                   />
                 </g>
@@ -1049,12 +923,15 @@ export default function StudySvgMap({
             })}
           </g>
 
-          {/* 8. District Labels (On Top of Subtle Leader Lines) */}
+          {/* 7. District Labels (On Top of Subtle Leader Lines with Dynamic Calligraphy) */}
           {showLabels && (
             <g data-export-layer="true" id="district-labels" pointerEvents="none">
               {districts.map((d) => {
                 const rule = styleBySlug.get(d.slug);
                 const isSmall = d.bbox.width < 28 || d.bbox.height < 22;
+                const size = isSmall
+                  ? Math.max(5.5, typography.districtFontSize - 1.5)
+                  : typography.districtFontSize;
                 return (
                   <text
                     key={`lbl-${d.slug}`}
@@ -1062,12 +939,13 @@ export default function StudySvgMap({
                     y={d.labelPoint.y}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    fontSize={isSmall ? '7.2' : '8.6'}
-                    fontWeight={rule ? '700' : '600'}
+                    fontFamily={typography.fontFamily}
+                    fontSize={size}
+                    fontWeight={rule ? Math.max(typography.districtFontWeight, 700) : typography.districtFontWeight}
                     fill={rule ? '#020617' : '#334155'}
                     paintOrder="stroke"
-                    stroke="rgba(255,255,255,0.95)"
-                    strokeWidth="2.6"
+                    stroke="rgba(255,255,255,0.96)"
+                    strokeWidth={typography.districtHaloWidth}
                   >
                     {d.nameHindi}
                   </text>
@@ -1076,53 +954,40 @@ export default function StudySvgMap({
             </g>
           )}
 
-          {/* 9. Multi-Icon District Symbols */}
-          <g data-export-layer="true" id="district-multi-icons">
-            {positionedIcons.map(({ item, x, y, baseX, baseY }) => (
-              <g
-                key={item.id}
-                transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)})`}
-                style={{ cursor: 'grab' }}
-                onPointerDown={(ev) => {
-                  ev.stopPropagation();
-                  setDragTarget({ kind: 'icon', id: item.id, baseX, baseY });
-                }}
-              >
-                <title>{item.label}</title>
-                <circle r={8} fill="rgba(255,255,255,0.85)" />
-                {renderDistrictSymbol(item.symbol, item.color)}
-              </g>
-            ))}
-          </g>
-
-          {/* 10. Clean Dot/Circle Map Pins ONLY (Zero text boxes inside the map) */}
+          {/* 8. Clean Draggable Map Dot Markers ONLY (Zero text boxes inside the map) */}
           <g data-export-layer="true" id="map-pins">
-            {allPins.map((pin) => {
-              const pt = projectLngLat(pin.coordinates);
-              const isSelected = pin.id === selectedPinId;
-              return (
-                <g
-                  key={pin.id}
-                  transform={`translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`}
-                  style={{ cursor: 'pointer' }}
-                  onClick={(ev) => {
-                    ev.stopPropagation();
-                    onSelectPin(pin);
-                  }}
-                >
-                  <title>{pin.labelHindi || pin.label}</title>
-                  <circle
-                    r={isSelected ? 5.5 : 4.2}
-                    fill={pin.color}
-                    stroke="#FFFFFF"
-                    strokeWidth={1.6}
-                  />
-                </g>
-              );
-            })}
+            {editablePins
+              .filter((item) => item.renderMapDot)
+              .map((item) => {
+                const pin = item.data;
+                const isSelected = item.id === selectedPinId;
+                const baseRadius = pin.dotRadius ?? 4.2;
+                return (
+                  <g
+                    key={item.id}
+                    transform={`translate(${pin.x.toFixed(1)}, ${pin.y.toFixed(1)})`}
+                    style={{ cursor: toolMode === 'select' ? 'grab' : 'crosshair' }}
+                    onPointerDown={(ev) => {
+                      if (toolMode !== 'select') return;
+                      ev.stopPropagation();
+                      onSelectPin(item.id);
+                      dragStartedMutationRef.current = false;
+                      setDragTarget({ kind: 'pin', item });
+                    }}
+                  >
+                    <title>{pin.title}</title>
+                    <circle
+                      r={isSelected ? baseRadius + 1.8 : baseRadius}
+                      fill={pin.color}
+                      stroke={isSelected ? '#0F172A' : '#FFFFFF'}
+                      strokeWidth={isSelected ? 2.1 : 1.5}
+                    />
+                  </g>
+                );
+              })}
           </g>
 
-          {/* 11. Outward Sea-Distance Arrows (Tab 1) */}
+          {/* 9. Outward Sea-Distance Arrows */}
           <g data-export-layer="true" id="distance-arrows" pointerEvents="none">
             {(activeState?.distanceArrows ?? []).map((arr) => {
               const p1 = projectLngLat(arr.from);
@@ -1161,10 +1026,24 @@ export default function StudySvgMap({
                     strokeWidth={1.1}
                   />
                   <rect x={boxX} y={boxY} width={3} height={boxH} fill={color} />
-                  <text x={boxX + 8} y={boxY + 12} fontSize="9.5" fontWeight="700" fill="#0F172A">
+                  <text
+                    x={boxX + 8}
+                    y={boxY + 12}
+                    fontFamily={typography.fontFamily}
+                    fontSize="9.5"
+                    fontWeight="700"
+                    fill="#0F172A"
+                  >
                     {arr.title}
                   </text>
-                  <text x={boxX + 8} y={boxY + 24} fontSize="9.5" fontWeight="800" fill={color}>
+                  <text
+                    x={boxX + 8}
+                    y={boxY + 24}
+                    fontFamily={typography.fontFamily}
+                    fontSize="9.5"
+                    fontWeight="800"
+                    fill={color}
+                  >
                     {arr.distance}
                   </text>
                 </g>
@@ -1172,17 +1051,22 @@ export default function StudySvgMap({
             })}
           </g>
 
-          {/* 12. Outer Margin Callout Boxes (Strictly Outside Map Boundary, Draggable) */}
+          {/* 10. Outer Margin Callout Boxes (Strictly Outside Map Boundary, Draggable) */}
           <g data-export-layer="true" id="external-callout-boxes">
-            {allExternalCallouts.map((item) => {
+            {resolvedCallouts.map((item) => {
               const strokeCol = item.callout.color || '#334155';
+              const isSelected = item.callout.id === selectedPinId;
+              const sourceItem = pinById.get(item.callout.id);
               return (
                 <g
                   key={`box-${item.callout.id}`}
-                  style={{ cursor: 'grab' }}
+                  style={{ cursor: toolMode === 'select' ? 'grab' : 'default' }}
                   onPointerDown={(ev) => {
+                    if (toolMode !== 'select' || !sourceItem) return;
                     ev.stopPropagation();
-                    setDragTarget({ kind: 'callout', id: item.callout.id });
+                    onSelectPin(item.callout.id);
+                    dragStartedMutationRef.current = false;
+                    setDragTarget({ kind: 'callout', item: sourceItem });
                   }}
                 >
                   <rect
@@ -1191,16 +1075,17 @@ export default function StudySvgMap({
                     width={item.boxWidth}
                     height={item.boxHeight}
                     fill="#FFFFFF"
-                    stroke={strokeCol}
-                    strokeWidth={1}
+                    stroke={isSelected ? '#0F172A' : strokeCol}
+                    strokeWidth={isSelected ? 1.8 : 1}
                   />
-                  <rect x={item.boxX} y={item.boxY} width={3} height={item.boxHeight} fill={strokeCol} />
+                  <rect x={item.boxX} y={item.boxY} width={3.2} height={item.boxHeight} fill={strokeCol} />
                   {item.lines.map((line, idx) => (
                     <text
                       key={idx}
                       x={item.boxX + 9}
-                      y={item.boxY + 13.5 + idx * 12.5}
-                      fontSize={line.isSub ? '8.3' : '9.3'}
+                      y={item.boxY + 13 + idx * calloutLineH}
+                      fontFamily={typography.fontFamily}
+                      fontSize={line.isSub ? calloutSubSize : calloutTitleSize}
                       fontWeight={line.isSub ? '600' : '700'}
                       fill={line.isSub ? '#475569' : '#0F172A'}
                     >
@@ -1212,8 +1097,8 @@ export default function StudySvgMap({
             })}
           </g>
 
-          {/* 13. Bottom Centered Sharp Rectangular Legend Box (Never Clipped) */}
-          {legendItems.length > 0 && (
+          {/* 11. Sharp Rectangular Legend Box (Dynamic Position) */}
+          {legendPosition !== 'hidden' && legendItems.length > 0 && (
             <g
               data-export-layer="true"
               id="map-legend-box"
@@ -1228,7 +1113,14 @@ export default function StudySvgMap({
                 stroke="#334155"
                 strokeWidth={1}
               />
-              <text x={12} y={16} fontSize="9" fontWeight="800" fill="#475569">
+              <text
+                x={12}
+                y={16}
+                fontFamily={typography.fontFamily}
+                fontSize={Math.max(8, typography.legendFontSize - 0.5)}
+                fontWeight="800"
+                fill="#475569"
+              >
                 संकेत / LEGEND
               </text>
               <line
@@ -1290,11 +1182,25 @@ export default function StudySvgMap({
                     {item.symbol === 'pin' && (
                       <circle cx={5.5} cy={-2.5} r={4} fill={item.color} stroke="#0F172A" strokeWidth={0.8} />
                     )}
-                    <text x={18} y={0.5} fontSize="9.3" fontWeight="700" fill="#0F172A">
+                    <text
+                      x={18}
+                      y={0.5}
+                      fontFamily={typography.fontFamily}
+                      fontSize={typography.legendFontSize}
+                      fontWeight="700"
+                      fill="#0F172A"
+                    >
                       {item.label}
                     </text>
                     {item.meta && (
-                      <text x={18} y={12} fontSize="8.3" fontWeight="500" fill="#475569">
+                      <text
+                        x={18}
+                        y={Math.round(typography.legendFontSize * 1.25) + 1}
+                        fontFamily={typography.fontFamily}
+                        fontSize={Math.max(7.5, typography.legendFontSize - 1)}
+                        fontWeight="500"
+                        fill="#475569"
+                      >
                         {item.meta}
                       </text>
                     )}

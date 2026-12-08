@@ -156,6 +156,9 @@ export interface ExternalCallout {
   side?: 'auto' | 'left' | 'right' | 'top' | 'bottom';
   /** Manual SVG coordinate override when dragged by user */
   labelPos?: { x: number; y: number };
+  /** Exact SVG anchor override when custom pin has direct SVG coordinates */
+  svgAnchor?: { x: number; y: number };
+  lineStyle?: 'elbow' | 'straight';
   districtSlug?: DistrictSlug;
 }
 

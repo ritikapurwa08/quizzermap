@@ -1,0 +1,152 @@
+{
+  "stateId": "geo-clim-koppen-trewartha",
+  "updatedAt": "2026-12-08T04:34:04.076Z",
+  "typography": {
+    "fontFamily": "'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif",
+    "districtFontSize": 9.5,
+    "districtFontWeight": 600,
+    "districtHaloWidth": 2.6,
+    "showDistrictNames": true,
+    "showDistrictBorders": true,
+    "calloutTitleSize": 10.5,
+    "calloutSubtitleSize": 9,
+    "calloutMaxWidth": 240,
+    "legendFontSize": 9.5,
+    "titleFontSize": 15
+  },
+  "palette": [
+    "#F59E0B",
+    "#0EA5E9",
+    "#10B981",
+    "#EF4444",
+    "#8B5CF6",
+    "#D97706",
+    "#0284C7",
+    "#334155"
+  ],
+  "canvasPadding": {
+    "top": 24,
+    "right": 40,
+    "bottom": 24,
+    "left": 40
+  },
+  "legendPosition": "bottom-left",
+  "districts": {},
+  "pins": [
+    {
+      "id": "base-ec-ext-kop-bwhw",
+      "title": "BWhw प्रतिनिधि: बीकानेर",
+      "subtitle": "जैसलमेर + बीकानेर संभाग",
+      "x": 695.2,
+      "y": 271.1,
+      "color": "#B45309",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 510,
+      "labelY": 150,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-kop-bshw",
+      "title": "BShw प्रतिनिधि: नागौर (सबसे बड़ा)",
+      "subtitle": "लूनी बेसिन + शेखावाटी + नागौर",
+      "x": 728.8,
+      "y": 344.5,
+      "color": "#C2410C",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 482,
+      "labelY": 213,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-kop-cwg",
+      "title": "Cwg प्रतिनिधि: टोंक",
+      "subtitle": "पूर्वी मैदान + मध्य अरावली + N-कोटा/बारां",
+      "x": 892.8,
+      "y": 437.6,
+      "color": "#0369A1",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 1171,
+      "labelY": 489,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-kop-aw",
+      "title": "Aw प्रतिनिधि: डूंगरपुर",
+      "subtitle": "वागड़ + झालावाड़ + S-उदयपुर/कोटा/बारां",
+      "x": 726.4,
+      "y": 645.3,
+      "color": "#047857",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 972,
+      "labelY": 711,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-trew-bsh",
+      "title": "BSh (30 सेमी — सबसे बड़ा): 20 जिले",
+      "subtitle": "गंगानगर–हनुमानगढ़–नागौर–अजमेर–जयपुर तक",
+      "x": 728.8,
+      "y": 344.5,
+      "color": "#C2410C",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 305,
+      "labelY": 268,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-trew-bwh",
+      "title": "BWh (10 सेमी): जैसलमेर, W-बाड़मेर, फलौदी, बीकानेर",
+      "x": 502.3,
+      "y": 370.5,
+      "color": "#B45309",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 269,
+      "labelY": 341,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-trew-aw",
+      "title": "Aw (100 सेमी): वागड़ + पूरा हाड़ौती",
+      "subtitle": "कोटा, बारां, झालावाड़, चित्तौड़, बांसवाड़ा",
+      "x": 897.6,
+      "y": 577.3,
+      "color": "#047857",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 1132,
+      "labelY": 644,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-trew-caw",
+      "title": "Caw (70 सेमी): पूर्वी मैदानी जिले",
+      "subtitle": "अलवर, भरतपुर, डीग, दौसा, टोंक, बूंदी",
+      "x": 973.7,
+      "y": 353.5,
+      "color": "#0369A1",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 1141,
+      "labelY": 251,
+      "lineStyle": "elbow"
+    }
+  ],
+  "paths": [],
+  "deletedPinIds": [
+    "base-ec-ext-kop-bwhw",
+    "base-ec-ext-kop-bshw",
+    "base-ec-ext-kop-cwg",
+    "base-ec-ext-kop-aw",
+    "base-ec-ext-trew-bsh",
+    "base-ec-ext-trew-bwh",
+    "base-ec-ext-trew-aw",
+    "base-ec-ext-trew-caw"
+  ],
+  "deletedPathIds": []
+}

@@ -222,26 +222,33 @@ export function buildDirectionalFillPath(
 }
 
 /**
- * Generates a smooth Catmull-Rom cubic Bezier SVG path through geographic points,
- * plus evenly spaced midpoint tangents for directional flow arrows.
+ * Generates a smooth Catmull-Rom cubic Bezier (or polygonal when smooth=false) SVG path
+ * through SVG-space points, plus evenly spaced midpoint tangents for directional flow arrows.
  */
-export function buildSmoothRiverPath(coords: [number, number][]): {
+export function buildSmoothSvgPath(
+  pts: Array<{ x: number; y: number }>,
+  smooth = true
+): {
   d: string;
   arrows: Array<{ x: number; y: number; angleDeg: number }>;
   pts: Array<{ x: number; y: number }>;
 } {
-  const pts = coords.map(projectLngLat);
   if (pts.length < 2) return { d: '', arrows: [], pts };
 
-  if (pts.length === 2) {
-    const [a, b] = pts;
-    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    const angleDeg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-    return {
-      d: `M${a.x.toFixed(2)},${a.y.toFixed(2)} L${b.x.toFixed(2)},${b.y.toFixed(2)}`,
-      arrows: [{ x: mid.x, y: mid.y, angleDeg }],
-      pts,
-    };
+  if (!smooth || pts.length === 2) {
+    let d = `M${pts[0].x.toFixed(2)},${pts[0].y.toFixed(2)}`;
+    const arrows: Array<{ x: number; y: number; angleDeg: number }> = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      d += ` L${b.x.toFixed(2)},${b.y.toFixed(2)}`;
+      arrows.push({
+        x: (a.x + b.x) / 2,
+        y: (a.y + b.y) / 2,
+        angleDeg: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI,
+      });
+    }
+    return { d, arrows, pts };
   }
 
   let d = `M${pts[0].x.toFixed(2)},${pts[0].y.toFixed(2)}`;
@@ -289,4 +296,16 @@ export function buildSmoothRiverPath(coords: [number, number][]): {
   }
 
   return { d, arrows, pts };
+}
+
+/**
+ * Generates a smooth Catmull-Rom cubic Bezier SVG path through geographic points,
+ * plus evenly spaced midpoint tangents for directional flow arrows.
+ */
+export function buildSmoothRiverPath(coords: [number, number][]): {
+  d: string;
+  arrows: Array<{ x: number; y: number; angleDeg: number }>;
+  pts: Array<{ x: number; y: number }>;
+} {
+  return buildSmoothSvgPath(coords.map(projectLngLat), true);
 }

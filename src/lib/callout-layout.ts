@@ -12,6 +12,7 @@ export interface ResolvedExternalCallout {
   lineEndX: number;
   lineEndY: number;
   side: 'left' | 'right';
+  lineStyle: 'elbow' | 'straight';
   boxX: number;
   boxY: number;
   boxWidth: number;
@@ -19,14 +20,21 @@ export interface ResolvedExternalCallout {
   lines: Array<{ text: string; isSub?: boolean }>;
 }
 
-const MAX_BOX_WIDTH = 312;
-const MIN_BOX_WIDTH = 158;
-const LINE_HEIGHT = 12.5;
-const VERT_PADDING = 9;
-const LEFT_MARGIN_LIMIT = 336;
-const RIGHT_MARGIN_START = 1144;
+export interface CalloutLayoutOptions {
+  autoAvoid?: boolean;
+  maxAllowedBottom?: number;
+  calloutTitleSize?: number;
+  calloutSubtitleSize?: number;
+  calloutMaxWidth?: number;
+  leftColumnCenter?: number;
+  rightColumnCenter?: number;
+  leftMarginLimit?: number;
+  rightMarginStart?: number;
+  totalCanvasWidth?: number;
+  topMargin?: number;
+}
 
-function wrapTextToLines(text: string, maxChars = 40): string[] {
+function wrapTextToLines(text: string, maxChars: number): string[] {
   const words = text.trim().split(/\s+/);
   const lines: string[] = [];
   let current = '';
@@ -41,19 +49,41 @@ function wrapTextToLines(text: string, maxChars = 40): string[] {
     }
   }
   if (current) lines.push(current);
-  return lines.slice(0, 3);
+  return lines.slice(0, 4);
 }
 
-function buildCalloutBoxMetrics(c: ExternalCallout) {
-  const hiLines = wrapTextToLines(c.labelHi, 40).map((text) => ({ text, isSub: false }));
-  const enLines = c.labelEn
-    ? wrapTextToLines(c.labelEn, 44).map((text) => ({ text, isSub: true }))
-    : [];
-  const lines = [...hiLines, ...enLines].slice(0, 4);
+function buildCalloutBoxMetrics(
+  c: ExternalCallout,
+  titleSize: number,
+  subtitleSize: number,
+  maxBoxWidth: number
+) {
+  const safeMaxW = Math.max(120, Math.min(340, maxBoxWidth));
+  const minBoxWidth = Math.min(safeMaxW, 130);
+  const charPxTitle = Math.max(4.8, titleSize * 0.58);
+  const charPxSub = Math.max(4.2, subtitleSize * 0.55);
 
-  const longest = Math.max(...lines.map((l) => l.text.length), 10);
-  const boxWidth = Math.min(MAX_BOX_WIDTH, Math.max(MIN_BOX_WIDTH, longest * 6.2 + 22));
-  const boxHeight = Math.max(24, lines.length * LINE_HEIGHT + VERT_PADDING);
+  const maxCharsTitle = Math.max(12, Math.floor((safeMaxW - 20) / charPxTitle));
+  const maxCharsSub = Math.max(14, Math.floor((safeMaxW - 20) / charPxSub));
+
+  const hiLines = wrapTextToLines(c.labelHi, maxCharsTitle).map((text) => ({
+    text,
+    isSub: false,
+  }));
+  const enLines = c.labelEn
+    ? wrapTextToLines(c.labelEn, maxCharsSub).map((text) => ({ text, isSub: true }))
+    : [];
+  const lines = [...hiLines, ...enLines].slice(0, 5);
+
+  const neededWidth = lines.reduce((maxW, line) => {
+    const pxPerChar = line.isSub ? charPxSub : charPxTitle;
+    return Math.max(maxW, line.text.length * pxPerChar + 22);
+  }, minBoxWidth);
+
+  const boxWidth = Math.min(safeMaxW, Math.max(minBoxWidth, Math.ceil(neededWidth)));
+  const lineH = Math.max(11, Math.round(Math.max(titleSize, subtitleSize) * 1.32));
+  const vertPadding = 9;
+  const boxHeight = Math.max(24, lines.length * lineH + vertPadding);
   return { lines, boxWidth, boxHeight };
 }
 
@@ -64,12 +94,17 @@ function computeElbowGeometry(
   labelY: number,
   boxWidth: number,
   boxHeight: number,
-  side: 'left' | 'right'
+  side: 'left' | 'right',
+  lineStyle: 'elbow' | 'straight'
 ) {
   const boxX = labelX - boxWidth / 2;
   const boxY = labelY - boxHeight / 2;
   const lineEndX = side === 'left' ? boxX + boxWidth : boxX;
   const lineEndY = labelY;
+
+  if (lineStyle === 'straight') {
+    return { boxX, boxY, lineEndX, lineEndY, elbowX: anchorX, elbowY: anchorY };
+  }
 
   const dy = labelY - anchorY;
   const horizSpan = Math.abs(anchorX - lineEndX);
@@ -87,20 +122,39 @@ function computeElbowGeometry(
  * 1. Side Assignment: western half -> Left outer margin column, eastern half -> Right outer margin column.
  * 2. Zero-Crossing Y-Sort: sorts pins strictly top-to-bottom by anchorY and distributes outer boxes
  *    evenly so boxes never overlap and leader lines never cross.
- * 3. 45° Orthogonal Elbow: (anchorX, anchorY) -> (elbowX, labelY) -> horizontal straight to (lineEndX, labelY).
- * 4. Manual Drag Override: recalculates elbow dynamically when dragged.
+ * 3. 45° Orthogonal Elbow (or direct straight line): dynamically recalculated when dragged.
  */
 export function resolveExternalCallouts(
   callouts: ExternalCallout[],
-  autoAvoid = true,
-  maxAllowedBottom = 770
+  autoAvoidOrOptions: boolean | CalloutLayoutOptions = true,
+  legacyMaxBottom = 770
 ): ResolvedExternalCallout[] {
-  const leftColumnCenter = LEFT_MARGIN_LIMIT / 2 + 6;
-  const rightColumnCenter = (RIGHT_MARGIN_START + SVG_VIEWBOX.width) / 2 - 6;
+  const opts: CalloutLayoutOptions =
+    typeof autoAvoidOrOptions === 'boolean'
+      ? { autoAvoid: autoAvoidOrOptions, maxAllowedBottom: legacyMaxBottom }
+      : autoAvoidOrOptions;
+
+  const autoAvoid = opts.autoAvoid ?? true;
+  const maxAllowedBottom = opts.maxAllowedBottom ?? 770;
+  const titleSize = opts.calloutTitleSize ?? 10.5;
+  const subtitleSize = opts.calloutSubtitleSize ?? 9;
+  const maxWidth = opts.calloutMaxWidth ?? 240;
+
+  const totalW = opts.totalCanvasWidth ?? SVG_VIEWBOX.width;
+  const leftMarginLimit = opts.leftMarginLimit ?? 336;
+  const rightMarginStart = opts.rightMarginStart ?? 1144;
+  const leftColumnCenter = opts.leftColumnCenter ?? leftMarginLimit / 2 + 6;
+  const rightColumnCenter = opts.rightColumnCenter ?? (rightMarginStart + totalW) / 2 - 6;
+  const minY = opts.topMargin ?? 66;
 
   const items: ResolvedExternalCallout[] = callouts.map((c) => {
-    const pt = projectLngLat(c.anchor);
-    const { lines, boxWidth, boxHeight } = buildCalloutBoxMetrics(c);
+    const pt = c.svgAnchor ?? projectLngLat(c.anchor);
+    const { lines, boxWidth, boxHeight } = buildCalloutBoxMetrics(
+      c,
+      titleSize,
+      subtitleSize,
+      maxWidth
+    );
 
     let side: 'left' | 'right';
     if (c.labelPos) {
@@ -111,20 +165,31 @@ export function resolveExternalCallouts(
       side = pt.x < MAP_PIXEL_BOUNDS.centerX ? 'left' : 'right';
     }
 
+    const lineStyle: 'elbow' | 'straight' = c.lineStyle ?? 'elbow';
+
     const labelX = c.labelPos
       ? c.labelPos.x
       : side === 'left'
-        ? Math.min(LEFT_MARGIN_LIMIT - boxWidth / 2, Math.max(boxWidth / 2 + 12, leftColumnCenter))
+        ? Math.min(leftMarginLimit - boxWidth / 2, Math.max(boxWidth / 2 + 12, leftColumnCenter))
         : Math.max(
-            RIGHT_MARGIN_START + boxWidth / 2,
-            Math.min(SVG_VIEWBOX.width - boxWidth / 2 - 12, rightColumnCenter)
+            rightMarginStart + boxWidth / 2,
+            Math.min(totalW - boxWidth / 2 - 12, rightColumnCenter)
           );
 
     const labelY = c.labelPos
       ? c.labelPos.y
-      : Math.min(Math.max(pt.y, 68 + boxHeight / 2), maxAllowedBottom - boxHeight / 2);
+      : Math.min(Math.max(pt.y, minY + boxHeight / 2), maxAllowedBottom - boxHeight / 2);
 
-    const geom = computeElbowGeometry(pt.x, pt.y, labelX, labelY, boxWidth, boxHeight, side);
+    const geom = computeElbowGeometry(
+      pt.x,
+      pt.y,
+      labelX,
+      labelY,
+      boxWidth,
+      boxHeight,
+      side,
+      lineStyle
+    );
 
     return {
       callout: c,
@@ -133,6 +198,7 @@ export function resolveExternalCallouts(
       labelX,
       labelY,
       side,
+      lineStyle,
       boxWidth,
       boxHeight,
       lines,
@@ -146,11 +212,10 @@ export function resolveExternalCallouts(
       // Sort strictly top-to-bottom by anchorY so leader lines NEVER cross
       col.sort((a, b) => a.anchorY - b.anchorY);
 
-      const minY = 66;
       const availableH = maxAllowedBottom - minY;
       const totalBoxH = col.reduce((sum, item) => sum + item.boxHeight, 0);
-      // Maintain >= 30px center spacing when space permits, or even gap if crowded
-      const idealGap = col.length > 1 ? Math.min(18, Math.max(6, (availableH - totalBoxH) / (col.length - 1))) : 14;
+      const idealGap =
+        col.length > 1 ? Math.min(18, Math.max(6, (availableH - totalBoxH) / (col.length - 1))) : 14;
       const gap = Math.max(8, Math.min(16, idealGap));
 
       for (let i = 0; i < col.length; i++) {
@@ -160,14 +225,13 @@ export function resolveExternalCallouts(
 
         if (i > 0) {
           const prev = col[i - 1];
-          const minCenterDist = Math.max(30, (prev.boxHeight + curr.boxHeight) / 2 + gap);
+          const minCenterDist = Math.max(28, (prev.boxHeight + curr.boxHeight) / 2 + gap);
           if (curr.labelY - prev.labelY < minCenterDist) {
             curr.labelY = prev.labelY + minCenterDist;
           }
         }
       }
 
-      // Pull back upward if bottom exceeds maxAllowedBottom while keeping zero-crossing order
       const last = col[col.length - 1];
       const maxCenter = maxAllowedBottom - last.boxHeight / 2;
       if (last.labelY > maxCenter) {
@@ -175,7 +239,7 @@ export function resolveExternalCallouts(
         for (let i = col.length - 2; i >= 0; i--) {
           const next = col[i + 1];
           const curr = col[i];
-          const minCenterDist = Math.max(28, (curr.boxHeight + next.boxHeight) / 2 + 6);
+          const minCenterDist = Math.max(26, (curr.boxHeight + next.boxHeight) / 2 + 6);
           if (next.labelY - curr.labelY < minCenterDist) {
             curr.labelY = next.labelY - minCenterDist;
           }
@@ -194,7 +258,8 @@ export function resolveExternalCallouts(
         item.labelY,
         item.boxWidth,
         item.boxHeight,
-        item.side
+        item.side,
+        item.lineStyle
       );
       item.boxX = geom.boxX;
       item.boxY = geom.boxY;

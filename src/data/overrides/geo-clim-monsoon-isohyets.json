@@ -1,0 +1,163 @@
+{
+  "stateId": "geo-clim-monsoon-isohyets",
+  "updatedAt": "2026-12-08T04:55:14.700Z",
+  "typography": {
+    "fontFamily": "'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif",
+    "districtFontSize": 9.5,
+    "districtFontWeight": 600,
+    "districtHaloWidth": 2.6,
+    "showDistrictNames": true,
+    "showDistrictBorders": true,
+    "calloutTitleSize": 10.5,
+    "calloutSubtitleSize": 9,
+    "calloutMaxWidth": 240,
+    "legendFontSize": 9.5,
+    "titleFontSize": 15
+  },
+  "palette": [
+    "#F59E0B",
+    "#0EA5E9",
+    "#10B981",
+    "#EF4444",
+    "#8B5CF6",
+    "#D97706",
+    "#0284C7",
+    "#334155"
+  ],
+  "canvasPadding": {
+    "top": 24,
+    "right": 40,
+    "bottom": 24,
+    "left": 40
+  },
+  "legendPosition": "bottom-left",
+  "districts": {},
+  "pins": [
+    {
+      "id": "base-line-line-iso-25",
+      "title": "25 सेमी",
+      "x": 521.5,
+      "y": 563.8,
+      "color": "#D97706",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 378,
+      "labelY": 499,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-line-line-iso-40",
+      "title": "40 सेमी",
+      "x": 601.6,
+      "y": 586.2,
+      "color": "#7C3AED",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 400,
+      "labelY": 540,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-line-line-iso-50",
+      "title": "50 सेमी",
+      "x": 657.6,
+      "y": 593.4,
+      "color": "#DC2626",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 414,
+      "labelY": 578,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-arabian-branch",
+      "title": "अरब सागर शाखा (हिमाचल शाखा • 10%)",
+      "subtitle": "17–25 जून: बांसवाड़ा प्रवेश • अरावली समानांतर",
+      "x": 784,
+      "y": 677.5,
+      "color": "#0284C7",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 565,
+      "labelY": 752,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-bob-branch",
+      "title": "बंगाल की खाड़ी शाखा (\"पुरवाई\" • 90%)",
+      "subtitle": "झालावाड़ प्रवेश (SE→NW) • अरावली से लंबवत् टकराव",
+      "x": 937.6,
+      "y": 554.9,
+      "color": "#0F766E",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 1093,
+      "labelY": 740,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-pin-pin-monsoon-gateway",
+      "title": "बांसवाड़ा: मानसून प्रवेश द्वार (17–25 जून)",
+      "subtitle": "Monsoon Gateway",
+      "x": 784,
+      "y": 677.5,
+      "color": "#0284C7",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 858,
+      "labelY": 744,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-lbl-lbl-aravalli-ridge",
+      "title": "अरावली पर्वतमाला",
+      "x": 749.6,
+      "y": 487.7,
+      "color": "#78350F",
+      "dotRadius": 4.2,
+      "side": "right",
+      "labelX": 765,
+      "labelY": 509,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-ec-ext-rain-shadow",
+      "title": "वृष्टिछाया प्रदेश (थार मरुस्थल)",
+      "subtitle": "पुरवाई हवाएँ अरावली से टकराकर पूर्व में बरसती हैं",
+      "x": 525.5,
+      "y": 353.5,
+      "color": "#B45309",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 329,
+      "labelY": 242,
+      "lineStyle": "elbow"
+    },
+    {
+      "id": "base-lbl-lbl-rain-shadow",
+      "title": "वृष्टिछाया प्रदेश (Rain Shadow Area)",
+      "subtitle": "थार मरुस्थल — अरावली के पश्चिम में न्यून वर्षा",
+      "x": 569.6,
+      "y": 366.9,
+      "color": "#92400E",
+      "dotRadius": 4.2,
+      "side": "left",
+      "labelX": 262,
+      "labelY": 329,
+      "lineStyle": "elbow"
+    }
+  ],
+  "paths": [],
+  "deletedPinIds": [
+    "base-line-line-iso-25",
+    "base-line-line-iso-40",
+    "base-line-line-iso-50",
+    "base-ec-ext-arabian-branch",
+    "base-ec-ext-bob-branch",
+    "base-pin-pin-monsoon-gateway",
+    "base-lbl-lbl-aravalli-ridge",
+    "base-ec-ext-rain-shadow",
+    "base-lbl-lbl-rain-shadow"
+  ],
+  "deletedPathIds": []
+}
